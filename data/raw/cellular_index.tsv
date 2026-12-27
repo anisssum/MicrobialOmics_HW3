@@ -1,0 +1,177 @@
+organism	role	animal_host	query	n_cds
+Leishmania major	parasite	Homo sapiens	cached	480
+Leishmania braziliensis	parasite	Homo sapiens	cached	494
+Trypanosoma brucei	parasite	Homo sapiens	cached	480
+Leptomonas seymouri	parasite	Drosophila melanogaster	cached	846
+Crithidia fasciculata	parasite	Drosophila melanogaster	too_few:5656	0
+Blechomonas ayalai	parasite	Drosophila melanogaster	too_few:1463230	0
+Phytomonas sp. isolate EM1	parasite	Drosophila melanogaster	cached	3659
+Trichomonas vaginalis	parasite	Homo sapiens	cached	486
+Giardia lamblia	parasite	Homo sapiens	cached	480
+Entamoeba histolytica	parasite	Homo sapiens	cached	549
+Cryptosporidium parvum	parasite	Bos taurus	cached	495
+Eimeria tenella	parasite	Gallus gallus	cached	571
+Eimeria brunetti	parasite	Gallus gallus	too_few:51314	0
+Plasmodium falciparum	parasite	Homo sapiens	cached	480
+Toxoplasma gondii	parasite	Homo sapiens	cached	514
+Homo sapiens	animal		cached	480
+Bos taurus	animal		cached	480
+Gallus gallus	animal		cached	480
+Oryctolagus cuniculus	animal		cached	480
+Drosophila melanogaster	animal		cached	480
+Apis mellifera	animal		cached	480
+Bombyx mori	animal		cached	480
+Caenorhabditis elegans	animal		cached	480
+Daphnia pulex	animal		cached	480
+Penaeus vannamei	animal		cached	481
+Saccharomyces cerevisiae	fungus		cached	480
+Cryptococcus neoformans	fungus		cached	480
+Fusarium graminearum	fungus		cached	480
+Aspergillus fumigatus	fungus		cached	480
+Rhizophagus irregularis	fungus		cached	480
+Ustilago maydis	fungus		cached	483
+Acanthamoeba castellanii	free_protist		cached	500
+Chlorella variabilis	free_protist		cached	519
+Dictyostelium discoideum	free_protist		cached	485
+Tetrahymena thermophila	free_protist		cached	493
+Botrytis cinerea	fungus		txid40559[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
+Sclerotinia sclerotiorum	fungus		txid5180[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
+Ophiostoma novo-ulmi	fungus		too_few:42373	0
+Rhizoctonia solani	fungus		txid456999[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
+Pyricularia oryzae	fungus		txid318829[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	481
+Cronartium ribicola	fungus		too_few:27354	0
+Rhizoctonia cerealis	fungus		too_few:76351	0
+Heterobasidion annosum	fungus		too_few:13563	0
+Penicillium chrysogenum	fungus		txid5076[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	483
+Alternaria alternata	fungus		txid5599[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	510
+Plasmopara viticola	oomycete		too_few:143451	0
+Phytophthora infestans	oomycete		txid4787[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	515
+Globisporangium nunn	oomycete		too_few:82942	0
+Arabidopsis thaliana	plant		txid3702[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	488
+Oryza sativa	plant		txid4530[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
+Vitis vinifera	plant		txid29760[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	481
+Beta vulgaris	plant		txid161934[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	481
+Solanum lycopersicum	plant		txid4081[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
+Carica papaya	plant		txid3649[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
+Rubus occidentalis	plant		txid75079[Organism:exp] AND biomol_genomic[prop] AND 20000:100000000[SLEN]	256
+Sclerotinia sclerotiorum (mitochondrion)	mitochondrion		mitochondrion	45
+Rhizoctonia solani (mitochondrion)	mitochondrion		mitochondrion	128
+Pyricularia oryzae (mitochondrion)	mitochondrion		mitochondrion	17
+Fusarium graminearum (mitochondrion)	mitochondrion		mitochondrion	50
+Saccharomyces cerevisiae (mitochondrion)	mitochondrion		mitochondrion	8
+Cryptococcus neoformans (mitochondrion)	mitochondrion		mitochondrion	13
+Beta vulgaris (mitochondrion)	mitochondrion		mitochondrion	150
+Arabidopsis thaliana (mitochondrion)	mitochondrion		mitochondrion	33
+Vitis vinifera (mitochondrion)	mitochondrion		mitochondrion	74
+Oryza sativa (mitochondrion)	mitochondrion		mitochondrion	37
+Solanum lycopersicum (mitochondrion)	mitochondrion		mitochondrion	39
+Carica papaya (mitochondrion)	mitochondrion		mitochondrion	41
+Homo sapiens (mitochondrion)	mitochondrion		mitochondrion	13
+Drosophila melanogaster (mitochondrion)	mitochondrion		mitochondrion	13
+Plasmopara viticola (mitochondrion)	mitochondrion		mitochondrion	44
+Phytophthora infestans (mitochondrion)	mitochondrion		mitochondrion	40
+Encephalitozoon sp. gmOTU3 Ox001895	microsporidium		too_few:3417535	0
+Amblyosporidae sp. gmOTU1 Ox002633	microsporidium		too_few:3417506	0
+Vairimorpha necatrix	microsporidium		cached	480
+Glugea plecoglossi	microsporidium		too_few:40978	0
+Astathelohania sp. CES2502_01	microsporidium		too_few:3787097	0
+Vairimorpha bombi	microsporidium		cached	1362
+Vairimorpha sp. gmOTU15 SAN0000875	microsporidium		too_few:3417521	0
+Vairimorpha sp. gmOTU16 NHMUK010884576	microsporidium		too_few:3417522	0
+Nosema sp. gmOTU21 Ox000576	microsporidium		too_few:3417532	0
+Amblyosporidae sp. gmOTU10 Ox001727	microsporidium		too_few:3417516	0
+Vairimorpha sp. gmOTU5 NHMUK014536986	microsporidium		too_few:3417528	0
+Vairimorpha sp. gmOTU12 Ox000033	microsporidium		too_few:3417518	0
+Vavraia culicis	microsporidium		cached	545
+Amblyosporidae sp. gmOTU2 SAN22000477	microsporidium		too_few:3417513	0
+Neopereziidae sp. gmOTU29 Ox002475	microsporidium		too_few:3417542	0
+Vairimorpha sp. gmOTU5 Ox002256	microsporidium		too_few:3417527	0
+Nosema sp. gmOTU20 Ox002937	microsporidium		too_few:3417531	0
+Neopereziidae sp. gmOTU28 NHMUK014561543	microsporidium		too_few:3417541	0
+Nosematidae sp. gmOTU23 NHMUK014425611	microsporidium		too_few:3417534	0
+Amblyosporidae sp. gmOTU1 NHMUK015059140	microsporidium		too_few:3417507	0
+Nosema sp. gmOTU18 Ox002557	microsporidium		too_few:3417529	0
+Enterocytozoonidae sp. gmOTU26 Ox002348	microsporidium		too_few:3417539	0
+Amblyosporidae sp. gmOTU9 SAN22000474	microsporidium		too_few:3417515	0
+Amblyosporidae sp. gmOTU2 SAN22000472	microsporidium		too_few:3417512	0
+Vairimorpha sp. gmOTU11 Ox002490	microsporidium		too_few:3417517	0
+Amblyosporidae sp. gmOTU2 SAN22000475	microsporidium		too_few:3417510	0
+Amblyosporidae sp. gmOTU8 NHMUK014451618	microsporidium		too_few:3417514	0
+Vairimorpha sp. gmOTU13 SAN23001243	microsporidium		too_few:3417519	0
+Amblyosporidae sp. gmOTU2 SAN22000478	microsporidium		too_few:3417511	0
+Amblyosporidae sp. gmOTU1 Ox002245	microsporidium		too_few:3417508	0
+Vairimorpha sp. gmOTU4 NHMUK015059427	microsporidium		too_few:3417525	0
+Nosema sp. gmOTU22 Ox000071	microsporidium		too_few:3417533	0
+Trachipleistophora hominis	microsporidium		cached	235
+Amblyosporidae sp. gmOTU2 SAN22000470	microsporidium		too_few:3417509	0
+Vairimorpha sp. gmOTU17 SAN00002588	microsporidium		too_few:3417523	0
+Enterocytozoonidae sp. gmOTU27 Ox002306	microsporidium		too_few:3417540	0
+Vairimorpha sp. gmOTU4 NHMUK014451568	microsporidium		too_few:3417526	0
+Nosema sp. gmOTU19 Ox001795	microsporidium		too_few:3417530	0
+Encephalitozoon sp. gmOTU3 Ox002250	microsporidium		too_few:3417536	0
+Vairimorpha sp. gmOTU14 Ox002408	microsporidium		too_few:3417520	0
+Vairimorpha sp. gmOTU4 Ox003106	microsporidium		too_few:3417524	0
+Enterocytozoonidae sp. gmOTU24 Ox000445	microsporidium		too_few:3417537	0
+Enterocytozoonidae sp. gmOTU25 NHMUK014425822	microsporidium		too_few:3417538	0
+Areospora rohanae	microsporidium		too_few:3157660	0
+Microsporidia sp. MB	microsporidium		cached	2191
+Conglomerata obtusa	microsporidium		too_few:2483382	0
+Glugoides intestinalis	microsporidium		cached	2241
+Mitosporidium daphniae	microsporidium		cached	494
+Binucleata daphniae	microsporidium		cached	1713
+Gurleya vavrai	microsporidium		cached	2858
+Ordospora colligata	microsporidium		cached	480
+Encephalitozoon intestinalis	microsporidium		cached	480
+Nucleospora cyclopteri	microsporidium		cached	557
+Nosema rusticus	microsporidium		too_few:3121250	0
+Nosema astafloridana	microsporidium		too_few:3121251	0
+Nosema wisconsonii	microsporidium		too_few:3404847	0
+Albopleistophora grylli	microsporidium		too_few:3367401	0
+Enterocytospora artemiae	microsporidium		too_few:1333699	0
+Ecytonucleospora hepatopenaei	microsporidium		cached	720
+Hamiltosporidium tvaerminnensis	microsporidium		cached	2573
+Alternosema astaquatica	microsporidium		too_few:3037678	0
+Agmasoma carcini (nom. nud.)	microsporidium		too_few:2984836	0
+Encephalitozoon hellem	microsporidium		cached	482
+Nosema muscidifuracis	microsporidium		too_few:2873936	0
+Encephalitozoon cuniculi	microsporidium		cached	480
+Pancytospora epiphaga	microsporidium		cached	165
+Nematocida sp. AWRm78	microsporidium		cached	168
+Nematocida homosporus	microsporidium		cached	481
+Nematocida minor	microsporidium		cached	482
+Nematocida sp. AWRm77	microsporidium		cached	250
+Nematocida sp. LUAm1	microsporidium		cached	782
+Nematocida sp. AWRm80	microsporidium		cached	1028
+Enteropsectra breve	microsporidium		too_few:1912989	0
+Nematocida sp. LUAm2	microsporidium		cached	343
+Nematocida ausubeli	microsporidium		cached	491
+Nematocida sp. AWRm79	microsporidium		cached	194
+Nematocida sp. LUAm3	microsporidium		cached	577
+Nematocida parisii	microsporidium		cached	502
+Pancytospora philotis	microsporidium		cached	207
+Ordospora pajunii	microsporidium		cached	481
+Nematocida major	microsporidium		cached	482
+Dictyocoela muelleri	microsporidium		too_few:279532	0
+Dictyocoela roeselum	microsporidium		too_few:288439	0
+Nosema granulosis	microsporidium		cached	382
+Cucumispora dikerogammari	microsporidium		cached	162
+Astathelohania contejeani	microsporidium		cached	350
+Spraguea lophii	microsporidium		too_few:51541	0
+Antonospora locustae	microsporidium		too_few:278021	0
+Vairimorpha ceranae	microsporidium		cached	563
+Hamiltosporidium magnivora	microsporidium		too_few:148818	0
+Tubulinosema ratisbonensis	microsporidium		too_few:291195	0
+Metchnikovella incurvata	microsporidium		too_few:2248764	0
+Enterospora canceri	microsporidium		cached	531
+Hepatospora eriocheir	microsporidium		cached	384
+Amphiamblys sp. WSBS2006	microsporidium		cached	498
+Nematocida ironsii	microsporidium		cached	524
+Nematocida displodere	microsporidium		cached	480
+Nosema bombycis	microsporidium		cached	731
+Anncaliia algerae	microsporidium		cached	1178
+Pseudoloma neurophilia	microsporidium		cached	379
+Edhazardia aedis	microsporidium		cached	973
+Encephalitozoon romaleae	microsporidium		cached	480
+Vittaforma corneae	microsporidium		cached	544
+Enterocytozoon bieneusi	microsporidium		cached	1009
+Vairimorpha apis	microsporidium		too_few:35231	0
