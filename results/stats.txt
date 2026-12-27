@@ -1,0 +1,51 @@
+554 viral genomes, 109 cellular genomes, 59 synonymous codons per vector
+cellular panel: microsporidium 47, mitochondrion 16, fungus 12, parasite 12, animal 10, plant 7, free_protist 4, oomycete 1
+viral host classes: fungus 279, free_protist 87, unknown 77, plant 74, parasitic_protist 20, animal 14
+
+A. Where does the true host rank among all cellular genomes?
+   147 viruses whose annotated host is in the panel (87 matched to species, 60 to genus)
+   mean percentile of the true host 0.715 vs 0.500 expected by chance, p = 0.0001
+   the true host is the single closest genome for 0.014 of them (chance 0.011)
+   GC3 of the virus against GC3 of its host: r = 0.210, p = 0.0106, slope = 0.224 (a virus that fully followed its host would give slope 1)
+     Botourmiaviridae     n =  31  mean percentile 0.884
+     Mitoviridae          n =  43  mean percentile 0.533
+     Narnaviridae         n =   7  mean percentile 0.630
+     Orthototiviridae     n =   8  mean percentile 0.802
+     Partitiviridae       n =  34  mean percentile 0.836
+     Pseudototiviridae    n =  17  mean percentile 0.682
+
+B. Viruses of parasitic protists: the parasite, or the animal around it?
+   8 of 18 are closer to the parasite, binomial p = 0.7597
+   median log2(d_animal / d_parasite) = -0.127, Wilcoxon p = 0.8481
+     Cryptosporidium parvum     2/2 host GC3 0.24, virus GC3 0.35, animal GC3 0.61
+     Eimeria brunetti           0/1 host GC3 0.59, virus GC3 0.60, animal GC3 0.59
+     Eimeria stiedai            0/1 host GC3 0.59, virus GC3 0.67, animal GC3 0.59
+     Eimeria tenella            1/1 host GC3 0.59, virus GC3 0.70, animal GC3 0.59
+     Leishmania aethiopica      0/1 host GC3 0.69, virus GC3 0.42, animal GC3 0.57
+     Leishmania braziliensis    0/1 host GC3 0.69, virus GC3 0.45, animal GC3 0.57
+     Leishmania major           0/1 host GC3 0.69, virus GC3 0.40, animal GC3 0.57
+     Leptomonas moramango       0/2 host GC3 0.69, virus GC3 0.35, animal GC3 0.63
+     Leptomonas seymouri        0/2 host GC3 0.69, virus GC3 0.45, animal GC3 0.63
+     Phytomonas serpens         1/1 host GC3 0.56, virus GC3 0.53, animal GC3 0.63
+     Trichomonas vaginalis      4/5 host GC3 0.33, virus GC3 0.47, animal GC3 0.57
+
+C. Host nucleus or host mitochondrion?
+   Botourmiaviridae     0/11 closer to the mitochondrion, p = 1
+   Mitoviridae          12/20 closer to the mitochondrion, p = 0.252
+   Orthototiviridae     0/3 closer to the mitochondrion, p = 1
+   Partitiviridae       5/14 closer to the mitochondrion, p = 0.91
+   mitoviruses: median d_nucleus 1.125 vs d_mitochondrion 1.049, Wilcoxon p = 0.285
+
+D. Is the distance anything more than base composition?
+   distance against |delta GC3| over 51,522 virus-genome pairs: r^2 = 0.753
+   GC3 only                 mean percentile of the true host 0.601
+   GC only                  mean percentile of the true host 0.637
+   synonymous codon usage   mean percentile of the true host 0.715
+
+How far apart are the candidate host groups (mean pairwise distance)
+   microsporidium   vs animal           1.351
+   microsporidium   vs fungus           1.349
+   microsporidium   vs mitochondrion    1.497
+   parasite         vs animal           1.265
+   fungus           vs animal           0.944
+   fungus           vs mitochondrion    1.703

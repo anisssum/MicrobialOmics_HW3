@@ -1,0 +1,148 @@
+acc	host	level	d_true	rank	n	percentile	organism	family	host_class	gc3	host_gc3
+NC_001641.1	Saccharomyces_cerevisiae	species	0.636731965701635	3	93	0.967391304347826	Saccharomyces cerevisiae virus L-BC (La)	Orthototiviridae	fungus	0.4115384615384615	0.3621385999111385
+NC_002064.1	Leishmania_major	species	1.956216771462335	89	93	0.03260869565217395	Leishmania RNA virus 2 - 1	Pseudototiviridae	parasitic_protist	0.4004024144869215	0.73141062852921
+NC_002701.1	Eimeria_tenella	genus	0.887682765579245	20	93	0.782608695652174	Eimeria brunetti RNA virus 1	Orthototiviridae	parasitic_protist	0.6045949214026602	0.5931377058228314
+NC_003601.1	Leishmania_braziliensis	species	1.5009252679114216	81	93	0.11956521739130432	Leishmania RNA virus 1 - 4	Pseudototiviridae	parasitic_protist	0.4475308641975308	0.6937449994139441
+NC_003745.1	Saccharomyces_cerevisiae	species	0.7422944196863595	5	93	0.9456521739130435	Saccharomyces cerevisiae virus L-A	Orthototiviridae	fungus	0.438957475994513	0.3621385999111385
+NC_003801.1	Rhizoctonia_solani	species	1.058998652959365	6	93	0.9347826086956522	Rhizoctonia solani virus 717	Partitiviridae	fungus	0.4095890410958904	0.5187785780641114
+NC_003824.1	Trichomonas_vaginalis	species	1.1740595333412271	19	93	0.7934782608695652	Trichomonas vaginalis virus	Orthototiviridae	parasitic_protist	0.4407020872865275	0.3322089471263283
+NC_003883.1	Fusarium_graminearum	genus	1.1422869609453923	2	93	0.9782608695652174	Fusarium poae virus 1	Partitiviridae	fungus	0.4976452119309262	0.534149622999374
+NC_003884.1	Fusarium_graminearum	genus	1.1996171962096822	12	93	0.8695652173913043	Fusarium poae virus 1	Partitiviridae	fungus	0.4145616641901932	0.534149622999374
+NC_003885.1	Fusarium_graminearum	genus	1.2507072658684417	12	93	0.8695652173913043	Fusarium solani virus 1	Partitiviridae	fungus	0.5105973025048169	0.534149622999374
+NC_003886.1	Fusarium_graminearum	genus	1.0386244398346487	0	93	1.0	Fusarium solani virus 1	Partitiviridae	fungus	0.5278450363196125	0.534149622999374
+NC_004034.1	Trichomonas_vaginalis	species	1.167547604630687	29	93	0.6847826086956521	Trichomonas vaginalis virus 3	Pseudototiviridae	parasitic_protist	0.4768892149669846	0.3322089471263283
+NC_005976.2	Penicillium_chrysogenum	genus	0.8357902735355288	1	93	0.9891304347826086	Penicillium stoloniferum virus S	Partitiviridae	fungus	0.5157699443413729	0.5747457898224527
+NC_005977.2	Penicillium_chrysogenum	genus	0.9183207599720605	3	93	0.967391304347826	Penicillium stoloniferum virus S	Partitiviridae	fungus	0.4976958525345622	0.5747457898224527
+NC_007221.1	Penicillium_chrysogenum	genus	1.284278473864089	55	93	0.40217391304347827	Penicillium stoloniferum virus F	Partitiviridae	fungus	0.3847583643122677	0.5747457898224527
+NC_007222.1	Penicillium_chrysogenum	genus	1.3501898464476858	25	93	0.7282608695652174	Penicillium stoloniferum virus F	Partitiviridae	fungus	0.4357142857142857	0.5747457898224527
+NC_011372.2	Botrytis_cinerea	species	1.2090928224291542	36	93	0.6086956521739131	Botrytis cinerea mitovirus 1	Mitoviridae	fungus	0.2145804676753782	0.4114985927991335
+NC_011556.1	Beta_vulgaris	species	1.9046389002266033	59	93	0.3586956521739131	Beet cryptic virus 1	Partitiviridae	plant	0.5340909090909091	0.3781485922465981
+NC_011557.1	Beta_vulgaris	species	1.5973952475612618	38	93	0.5869565217391304	Beet cryptic virus 1	Partitiviridae	plant	0.5051124744376279	0.3781485922465981
+NC_013014.1	Sclerotinia_sclerotiorum	species	1.282226566555622	6	93	0.9347826086956522	Sclerotinia sclerotiorum partitivirus S	Partitiviridae	fungus	0.4448275862068965	0.4178562127919863
+NC_013015.1	Sclerotinia_sclerotiorum	species	1.3356751708085612	2	93	0.9782608695652174	Sclerotinia sclerotiorum partitivirus S	Partitiviridae	fungus	0.4606299212598425	0.4178562127919863
+NC_013499.1	Drosophila_melanogaster	species	1.4181199798312305	77	93	0.1630434782608695	Drosophila melanogaster totivirus SW-2009a	Orthototiviridae	animal	0.4108858057630736	0.6273256714166554
+NC_023598.1	Sclerotinia_sclerotiorum	species	0.7582849895641124	7	93	0.9239130434782609	Sclerotinia sclerotiorum mitovirus 6	Mitoviridae	fungus	0.3666666666666666	0.4178562127919863
+NC_023684.1	Rhizoctonia_solani	species	1.049091237230614	2	93	0.9782608695652174	Rhizoctonia solani dsRNA virus 2	Partitiviridae	fungus	0.5441412520064205	0.5187785780641114
+NC_023685.1	Rhizoctonia_solani	species	1.1137592270117156	4	93	0.9565217391304348	Rhizoctonia solani dsRNA virus 2	Partitiviridae	fungus	0.556237218813906	0.5187785780641114
+NC_024115.1	Leishmania_braziliensis	genus	1.694022498118378	84	93	0.08695652173913049	Leishmania aethiopica RNA virus	Pseudototiviridae	parasitic_protist	0.4151823579304495	0.6937449994139441
+NC_026140.1	Eimeria_tenella	species	0.8263879696535811	12	93	0.8695652173913043	Eimeria tenella RNA virus 1	Pseudototiviridae	parasitic_protist	0.7019903173749328	0.5931377058228314
+NC_026510.1	Sclerotinia_sclerotiorum	species	0.7413774428243385	2	93	0.9782608695652174	Sclerotinia sclerotiorum mitovirus 1 HC025	Mitoviridae	fungus	0.3730715287517531	0.4178562127919863
+NC_026621.1	Fusarium_graminearum	genus	1.5419305407385553	63	93	0.3152173913043478	Fusarium globosum mitovirus 1	Mitoviridae	fungus	0.2897727272727273	0.534149622999374
+NC_026622.1	Fusarium_graminearum	genus	2.136124067667281	64	93	0.30434782608695654	Fusarium coeruleum mitovirus 1	Mitoviridae	fungus	0.1706989247311827	0.534149622999374
+NC_027701.1	Trichomonas_vaginalis	species	1.2183609478994926	25	93	0.7282608695652174	Trichomonas vaginalis virus 1	Pseudototiviridae	parasitic_protist	0.4629981024667932	0.3322089471263283
+NC_028494.1	Penicillium_chrysogenum	genus	0.8797858402349944	10	93	0.8913043478260869	Penicillium aurantiogriseum partitivirus 1	Partitiviridae	fungus	0.5091324200913242	0.5747457898224527
+NC_028499.1	Penicillium_chrysogenum	genus	0.8688176373245233	6	93	0.9347826086956522	Penicillium aurantiogriseum partitivirus 1	Partitiviridae	fungus	0.5260223048327137	0.5747457898224527
+NC_028948.1	Penicillium_chrysogenum	genus	0.8369864227001208	0	93	1.0	Penicillium aurantiogriseum totivirus 1	Orthototiviridae	fungus	0.6072545340838024	0.5747457898224527
+NC_029782.1	Phytophthora_infestans	species	1.0880449429812111	34	93	0.6304347826086957	Phytophthora infestans RNA virus 4	Narnaviridae	free_protist	0.502079002079002	0.6054264955037143
+NC_029989.1	Penicillium_chrysogenum	genus	0.6361259550913352	1	93	0.9891304347826086	Penicillium digitatum virus 1	Pseudototiviridae	fungus	0.5965021861336665	0.5747457898224527
+NC_029991.1	Rhizoctonia_solani	genus	1.2724798453072894	55	93	0.40217391304347827	Rhizoctonia oryzae-sativae mitovirus 1	Mitoviridae	fungus	0.3292682926829268	0.5187785780641114
+NC_030308.1	Phytomonas_sp_isolate_EM1	genus	0.675773778908659	5	93	0.9456521739130435	Phytomonas serpens narnavirus 1	Narnaviridae	parasitic_protist	0.527317880794702	0.5645797205861519
+NC_030392.1	Sclerotinia_sclerotiorum	genus	1.0489572436676262	2	93	0.9782608695652174	Sclerotinia nivalis victorivirus 1	Pseudototiviridae	fungus	0.4342928660826032	0.4178562127919863
+NC_030747.1	Alternaria_alternata	genus	2.1323103651260173	70	93	0.23913043478260865	Alternaria arborescens mitovirus 1	Mitoviridae	fungus	0.2132768361581921	0.5720557395684299
+NC_030861.1	Fusarium_graminearum	genus	1.7111839621943599	64	93	0.30434782608695654	Fusarium poae mitovirus 1	Mitoviridae	fungus	0.2717086834733893	0.534149622999374
+NC_030862.1	Fusarium_graminearum	genus	1.357332225567348	46	93	0.5	Fusarium poae mitovirus 2	Mitoviridae	fungus	0.3368700265251989	0.534149622999374
+NC_030863.1	Fusarium_graminearum	genus	1.5141641734777909	63	93	0.3152173913043478	Fusarium poae mitovirus 3	Mitoviridae	fungus	0.3027166882276843	0.534149622999374
+NC_030864.1	Fusarium_graminearum	genus	1.138707696336683	36	93	0.6086956521739131	Fusarium poae mitovirus 4	Mitoviridae	fungus	0.3806734992679356	0.534149622999374
+NC_030865.1	Fusarium_graminearum	genus	0.8381804674324015	3	93	0.967391304347826	Fusarium poae narnavirus 1	Narnaviridae	fungus	0.5424200278164116	0.534149622999374
+NC_030866.1	Fusarium_graminearum	genus	0.9378863260035514	11	93	0.8804347826086957	Fusarium poae narnavirus 2	Narnaviridae	fungus	0.4897959183673469	0.534149622999374
+NC_030867.1	Fusarium_graminearum	genus	0.9443261992055934	13	93	0.8586956521739131	Fusarium poae victorivirus 1	Pseudototiviridae	fungus	0.6531614487415592	0.534149622999374
+NC_030877.1	Fusarium_graminearum	genus	1.2625716562375697	2	93	0.9782608695652174	Fusarium poae virus 1-240374	Partitiviridae	fungus	0.4913657770800628	0.534149622999374
+NC_030878.1	Fusarium_graminearum	genus	1.2704061044820028	2	93	0.9782608695652174	Fusarium poae partitivirus 2	Partitiviridae	fungus	0.5774834437086093	0.534149622999374
+NC_030879.1	Fusarium_graminearum	genus	1.378597771328156	3	93	0.967391304347826	Fusarium poae partitivirus 2	Partitiviridae	fungus	0.6369230769230769	0.534149622999374
+NC_030882.1	Fusarium_graminearum	genus	1.2284023868522922	10	93	0.8913043478260869	Fusarium poae virus 1-240374	Partitiviridae	fungus	0.4308131241084165	0.534149622999374
+NC_030889.1	Arabidopsis_thaliana	genus	1.2881656042224152	25	93	0.7282608695652174	Arabidopsis halleri partitivirus 1	Partitiviridae	plant	0.4547008547008547	0.4213298980949089
+NC_030890.1	Arabidopsis_thaliana	genus	1.3103828564577933	29	93	0.6847826086956521	Arabidopsis halleri partitivirus 1	Partitiviridae	plant	0.5667351129363449	0.4213298980949089
+NC_032106.1	Saccharomyces_cerevisiae	genus	0.7887841186345566	8	93	0.9130434782608696	Saccharomyces kudriavzevii virus L-A1	Orthototiviridae	fungus	0.4475972540045767	0.3621385999111385
+NC_032149.2	Rhizoctonia_solani	species	1.0338099806587264	2	93	0.9782608695652174	Rhizoctonia solani dsRNA virus 3	Partitiviridae	fungus	0.47953216374269	0.5187785780641114
+NC_032150.2	Rhizoctonia_solani	species	0.9454930267750344	1	93	0.9891304347826086	Rhizoctonia solani dsRNA virus 3	Partitiviridae	fungus	0.4690721649484536	0.5187785780641114
+NC_038700.1	Trichomonas_vaginalis	species	1.3878750644396916	43	93	0.5326086956521738	Trichomonas vaginalis virus 4	Pseudototiviridae	parasitic_protist	0.5015716210148181	0.3322089471263283
+NC_038843.1	Cryptosporidium_parvum	species	1.215302252696322	21	93	0.7717391304347826	Cryptosporidium parvum virus 1		parasitic_protist	0.3556405353728489	0.243079691065473
+NC_038844.1	Cryptosporidium_parvum	species	1.082721177469397	30	93	0.6739130434782609	Cryptosporidium parvum virus 1		parasitic_protist	0.3542319749216301	0.243079691065473
+NC_038845.1	Beta_vulgaris	species	1.3667749519037513	52	93	0.4347826086956522	Beet cryptic virus 2	Partitiviridae	plant	0.4671361502347418	0.3781485922465981
+NC_038846.1	Beta_vulgaris	species	1.2098443343254668	22	93	0.7608695652173914	Beet cryptic virus 2	Partitiviridae	plant	0.4105263157894737	0.3781485922465981
+NC_038847.1	Beta_vulgaris	species	1.2967844874101182	45	93	0.5108695652173914	Beet cryptic virus 2	Partitiviridae	plant	0.4758269720101781	0.3781485922465981
+NC_038928.1	Aspergillus_fumigatus	genus	0.9010846161440559	8	93	0.9130434782608696	Aspergillus foetidus slow virus 1	Pseudototiviridae	fungus	0.6471990464839095	0.5971247396203686
+NC_040397.1	Rhizoctonia_solani	species	0.9660377851227919	8	93	0.9130434782608696	Rhizoctonia solani dsRNA virus 4	Partitiviridae	fungus	0.5850891410048622	0.5187785780641114
+NC_040398.1	Rhizoctonia_solani	species	1.0368139756205557	2	93	0.9782608695652174	Rhizoctonia solani dsRNA virus 4	Partitiviridae	fungus	0.5711340206185567	0.5187785780641114
+NC_040434.1	Sclerotinia_sclerotiorum	species	1.0784763047924735	22	93	0.7608695652173914	Sclerotinia sclerotiorum mitovirus 2	Mitoviridae	fungus	0.5014925373134328	0.4178562127919863
+NC_040530.1	Eimeria_tenella	genus	0.8064920670391112	14	93	0.8478260869565217	Eimeria stiedai RNA virus 1	Orthototiviridae	parasitic_protist	0.6671932596103213	0.5931377058228314
+NC_040563.1	Rhizoctonia_solani	species	1.1005519220088504	23	93	0.75	Rhizoctonia mitovirus 1	Mitoviridae	fungus	0.3898305084745763	0.5187785780641114
+NC_040585.1	Rhizophagus_irregularis	species	1.4730060579351223	75	93	0.18478260869565222	Rhizophagus irregularis mitovirus 1	Mitoviridae	fungus	0.4660912453760789	0.226273419931598
+NC_040653.1	Fusarium_graminearum	genus	1.2998122017756388	20	93	0.782608695652174	Fusarium asiaticum victorivirus 1	Pseudototiviridae	fungus	0.7564022485946283	0.534149622999374
+NC_040683.1	Penicillium_chrysogenum	genus	1.092609117714547	22	93	0.7608695652173914	Penicillium digitatum narna-like virus 1	Narnaviridae	fungus	0.4609375	0.5747457898224527
+NC_040726.1	Rhizophagus_irregularis	genus	1.1772517000292964	54	93	0.4130434782608695	Rhizophagus diaphanum mitovirus 2	Mitoviridae	unknown	0.4223985890652557	0.226273419931598
+NC_040756.1	Aspergillus_fumigatus	species	1.0779072638575187	6	93	0.9347826086956522	Aspergillus fumigatus partitivirus 2	Partitiviridae	fungus	0.4989648033126294	0.5971247396203686
+NC_040757.1	Aspergillus_fumigatus	species	1.2173159778019633	24	93	0.7391304347826086	Aspergillus fumigatus partitivirus 2	Partitiviridae	fungus	0.4729493891797556	0.5971247396203686
+NC_040764.1	Leptomonas_seymouri	species	1.6150667711045203	84	93	0.08695652173913049	Leptomonas seymouri Narna-like virus 1	Narnaviridae	parasitic_protist	0.4420600858369098	0.6868025445687651
+NC_040765.1	Leptomonas_seymouri	species	1.66793683186234	79	93	0.14130434782608692	Leptomonas seymouri Narna-like virus 1	Narnaviridae	parasitic_protist	0.4481981981981981	0.6868025445687651
+NC_040793.1	Alternaria_alternata	genus	0.6894525121550751	3	93	0.967391304347826	Alternaria arborescens victorivirus 1	Pseudototiviridae	fungus	0.6255451713395639	0.5720557395684299
+NC_040844.1	Rhizophagus_irregularis	genus	1.459853519297861	73	93	0.2065217391304348	Rhizophagus diaphanum mitovirus 1	Mitoviridae	unknown	0.4408866995073892	0.226273419931598
+NC_043396.1	Aspergillus_fumigatus	genus	1.1646973941737866	22	93	0.7608695652173914	Aspergillus ochraceous virus	Partitiviridae	fungus	0.4768089053803339	0.5971247396203686
+NC_043397.1	Aspergillus_fumigatus	genus	1.4707871026965886	16	93	0.8260869565217391	Aspergillus ochraceous virus	Partitiviridae	fungus	0.4618937644341801	0.5971247396203686
+NC_055143.1	Rhizoctonia_solani	species	1.1248591856543497	19	93	0.7934782608695652	Rhizoctonia solani ourmia-like virus 1	Botourmiaviridae	fungus	0.6328571428571429	0.5187785780641114
+NC_055144.1	Sclerotinia_sclerotiorum	species	0.9305742941949192	7	93	0.9239130434782609	Sclerotinia sclerotiorum ourmia-like virus 1	Botourmiaviridae	fungus	0.5	0.4178562127919863
+NC_055145.1	Sclerotinia_sclerotiorum	species	0.7616988250603782	3	93	0.967391304347826	Sclerotinia sclerotiorum ourmia-like virus 2	Botourmiaviridae	fungus	0.4685990338164251	0.4178562127919863
+NC_055203.1	Leptomonas_seymouri	genus	1.9927956344891815	82	93	0.10869565217391308	Leptomonas moramango virus	Leishbuviridae	parasitic_protist	0.3726708074534161	0.6868025445687651
+NC_055204.1	Leptomonas_seymouri	genus	2.137400660101903	85	93	0.07608695652173914	Leptomonas moramango virus	Leishbuviridae	parasitic_protist	0.3264274886306215	0.6868025445687651
+NC_076143.1	Rhizoctonia_solani	species	1.0229925262303712	16	93	0.8260869565217391	Rhizoctonia solani ourmia-like virus 1	Botourmiaviridae	fungus	0.6298701298701299	0.5187785780641114
+NC_076179.1	Pyricularia_oryzae	species	0.9271237685567422	20	93	0.782608695652174	Pyricularia oryzae ourmia-like virus 1		fungus	0.5948795180722891	0.715121180500286
+NC_076180.1	Pyricularia_oryzae	species	1.0435485982551338	18	93	0.8043478260869565	Pyricularia oryzae ourmia-like virus 2		fungus	0.5737704918032787	0.715121180500286
+NC_076181.1	Pyricularia_oryzae	species	0.9718461533199141	22	93	0.7608695652173914	Pyricularia oryzae ourmia-like virus 3		fungus	0.5797546012269938	0.715121180500286
+NC_076203.1	Sclerotinia_sclerotiorum	species	1.0166629087533139	13	93	0.8586956521739131	Sclerotinia sclerotiorum ourmia-like virus 3	Botourmiaviridae	fungus	0.537984496124031	0.4178562127919863
+NC_076229.1	Penicillium_chrysogenum	genus	0.7930202131647138	1	93	0.9891304347826086	Penicillium citrinum ourmia-like virus 1	Botourmiaviridae	fungus	0.663768115942029	0.5747457898224527
+NC_076348.1	Aspergillus_fumigatus	genus	0.8412508892243314	12	93	0.8695652173913043	Aspergillus neoniger ourmia-like virus 1	Botourmiaviridae	fungus	0.5318595578673602	0.5971247396203686
+NC_076367.1	Pyricularia_oryzae	species	0.8594105906435816	19	93	0.7934782608695652	Magnaporthe oryzae ourmia-like virus 4	Botourmiaviridae	fungus	0.5935672514619883	0.715121180500286
+NC_076381.1	Penicillium_chrysogenum	genus	0.6265494563691841	5	93	0.9456521739130435	Penicillium sumatrense ourmia-like virus 1	Botourmiaviridae	fungus	0.5788113695090439	0.5747457898224527
+NC_076471.1	Sclerotinia_sclerotiorum	species	0.7396002323043706	8	93	0.9130434782608696	Sclerotinia sclerotiorum ourmia-like virus 4	Botourmiaviridae	fungus	0.5025125628140703	0.4178562127919863
+NC_076521.1	Sclerotinia_sclerotiorum	genus	1.1024626583130757	17	93	0.8152173913043479	Sclerotinia homoeocarpa mitovirus	Mitoviridae	fungus	0.3361581920903955	0.4178562127919863
+NC_076524.1	Solanum_lycopersicum	genus	0.7319285827558147	3	93	0.967391304347826	Solanum chacoense mitovirus 1	Mitoviridae	plant	0.4072164948453608	0.3729272116038377
+NC_076555.1	Sclerotinia_sclerotiorum	species	0.9735373165433402	8	93	0.9130434782608696	Sclerotinia sclerotiorum mitovirus 1	Mitoviridae	fungus	0.3323572474377745	0.4178562127919863
+NC_076556.1	Sclerotinia_sclerotiorum	species	0.9874790942262662	27	93	0.7065217391304348	Sclerotinia sclerotiorum mitovirus 3	Mitoviridae	fungus	0.282453637660485	0.4178562127919863
+NC_076557.1	Sclerotinia_sclerotiorum	species	1.4539007866403304	38	93	0.5869565217391304	Sclerotinia sclerotiorum mitovirus 4	Mitoviridae	fungus	0.1818181818181818	0.4178562127919863
+NC_076559.1	Rhizoctonia_solani	species	1.0898612683901105	21	93	0.7717391304347826	Rhizoctonia mitovirus 1 RS002	Mitoviridae	fungus	0.3958837772397094	0.5187785780641114
+NC_076563.1	Fusarium_graminearum	genus	1.991830295098346	63	93	0.3152173913043478	Fusarium circinatum mitovirus 1	Mitoviridae	fungus	0.2058414464534075	0.534149622999374
+NC_076564.1	Fusarium_graminearum	genus	1.9638727511574658	64	93	0.30434782608695654	Fusarium circinatum mitovirus 2-1	Mitoviridae	fungus	0.2103786816269284	0.534149622999374
+NC_076566.1	Sclerotinia_sclerotiorum	species	1.1048279245000223	5	93	0.9456521739130435	Sclerotinia sclerotiorum mitovirus 6	Mitoviridae	fungus	0.4585091420534458	0.4178562127919863
+NC_076567.1	Sclerotinia_sclerotiorum	species	1.0679242717509005	14	93	0.8478260869565217	Sclerotinia sclerotiorum mitovirus 7	Mitoviridae	fungus	0.4837758112094395	0.4178562127919863
+NC_076574.1	Rhizoctonia_solani	genus	1.1518149262783008	47	93	0.48913043478260865	Rhizoctonia cerealis mitovirus	Mitoviridae	fungus	0.3633004926108374	0.5187785780641114
+NC_076587.1	Sclerotinia_sclerotiorum	genus	1.282091173153957	32	93	0.6521739130434783	Sclerotinia nivalis mitovirus 1	Mitoviridae	fungus	0.2324929971988795	0.4178562127919863
+NC_076588.1	Sclerotinia_sclerotiorum	genus	1.2023035621036975	32	93	0.6521739130434783	Sclerotinia nivalis mitovirus 2	Mitoviridae	fungus	0.2971428571428571	0.4178562127919863
+NC_076669.1	Rhizoctonia_solani	species	1.4288249627842955	55	93	0.40217391304347827	Rhizoctonia solani mitovirus 21	Mitoviridae	fungus	0.3102785782901057	0.5187785780641114
+NC_076670.1	Rhizoctonia_solani	species	1.1973729777270692	39	93	0.5760869565217391	Rhizoctonia solani mitovirus 25	Mitoviridae	fungus	0.4030197444831591	0.5187785780641114
+NC_076671.1	Rhizoctonia_solani	species	1.3265001758274595	49	93	0.46739130434782605	Rhizoctonia solani mitovirus 26	Mitoviridae	fungus	0.359039190897598	0.5187785780641114
+NC_076672.1	Rhizoctonia_solani	species	1.3818035992439637	57	93	0.3804347826086957	Rhizoctonia solani mitovirus 27	Mitoviridae	fungus	0.3185011709601874	0.5187785780641114
+NC_076673.1	Rhizoctonia_solani	species	1.670585531904293	59	93	0.3586956521739131	Rhizoctonia solani mitovirus 30	Mitoviridae	fungus	0.30440097799511	0.5187785780641114
+NC_076674.1	Rhizoctonia_solani	species	1.2405712527746862	48	93	0.4782608695652174	Rhizoctonia solani mitovirus 31	Mitoviridae	fungus	0.3484513274336283	0.5187785780641114
+NC_076675.1	Rhizoctonia_solani	species	1.0090787119069482	22	93	0.7608695652173914	Rhizoctonia solani mitovirus 32	Mitoviridae	fungus	0.4083710407239819	0.5187785780641114
+NC_076676.1	Rhizoctonia_solani	species	1.1456557644924612	44	93	0.5217391304347826	Rhizoctonia solani mitovirus 34	Mitoviridae	fungus	0.3329493087557603	0.5187785780641114
+NC_076681.1	Rhizoctonia_solani	species	1.4224662670406416	53	93	0.42391304347826086	Rhizoctonia solani mitovirus 23	Mitoviridae	fungus	0.3190709046454767	0.5187785780641114
+NC_076694.1	Alternaria_alternata	species	1.3498223416243815	64	93	0.30434782608695654	Alternaria alternata mitovirus 1	Mitoviridae	fungus	0.3545347467608952	0.5720557395684299
+NC_076733.1	Rhizoctonia_solani	species	1.3903966852875773	47	93	0.48913043478260865	Rhizoctonia solani mitovirus 39	Mitoviridae	fungus	0.3345238095238095	0.5187785780641114
+NC_076824.1	Fusarium_graminearum	genus	1.2623727889485397	60	93	0.34782608695652173	Fusarium oxysporum f. sp. dianthi mitovirus 1	Mitoviridae	fungus	0.3815201192250372	0.534149622999374
+NC_076826.1	Botrytis_cinerea	species	0.6593554717664135	4	93	0.9565217391304348	Botrytis cinerea ourmia-like virus 1	Botourmiaviridae	fungus	0.4758909853249476	0.4114985927991335
+NC_076827.1	Botrytis_cinerea	species	0.8292746970323098	17	93	0.8152173913043479	Botrytis cinerea ourmia-like virus 2	Botourmiaviridae	fungus	0.5082508250825083	0.4114985927991335
+NC_076828.1	Botrytis_cinerea	species	0.659806169876298	7	93	0.9239130434782609	Botrytis cinerea ourmia-like virus 3	Botourmiaviridae	fungus	0.4788583509513742	0.4114985927991335
+NC_076829.1	Botrytis_cinerea	species	0.841341811329746	2	93	0.9782608695652174	Botrytis cinerea ourmia-like virus 4	Botourmiaviridae	fungus	0.4639455782312925	0.4114985927991335
+NC_076830.1	Botrytis_cinerea	species	0.7599497289465561	6	93	0.9347826086956522	Botrytis cinerea ourmia-like virus 5	Botourmiaviridae	fungus	0.4092140921409214	0.4114985927991335
+NC_076831.1	Botrytis_cinerea	species	0.8434966097154696	14	93	0.8478260869565217	Botrytis cinerea ourmia-like virus 6	Botourmiaviridae	fungus	0.4826589595375722	0.4114985927991335
+NC_076832.1	Botrytis_cinerea	species	0.6957596609345238	7	93	0.9239130434782609	Botrytis cinerea ourmia-like virus 7	Botourmiaviridae	fungus	0.487378640776699	0.4114985927991335
+NC_076833.1	Botrytis_cinerea	species	1.0131145734107265	24	93	0.7391304347826086	Botrytis cinerea ourmia-like virus 10	Botourmiaviridae	fungus	0.5349593495934959	0.4114985927991335
+NC_076834.1	Botrytis_cinerea	species	0.9393937766989015	17	93	0.8152173913043479	Botrytis cinerea ourmia-like virus 11	Botourmiaviridae	fungus	0.4918032786885246	0.4114985927991335
+NC_076835.1	Botrytis_cinerea	species	0.6643732501820169	4	93	0.9565217391304348	Botrytis cinerea ourmia-like virus 12	Botourmiaviridae	fungus	0.4345930232558139	0.4114985927991335
+NC_076836.1	Botrytis_cinerea	species	0.8088583062024236	2	93	0.9782608695652174	Botrytis cinerea ourmia-like virus 13	Botourmiaviridae	fungus	0.4352112676056338	0.4114985927991335
+NC_076837.1	Botrytis_cinerea	species	0.8168750527768316	12	93	0.8695652173913043	Botrytis cinerea ourmia-like virus 14	Botourmiaviridae	fungus	0.4724409448818897	0.4114985927991335
+NC_076838.1	Botrytis_cinerea	species	0.9242797001224756	12	93	0.8695652173913043	Botrytis cinerea ourmia-like virus 15	Botourmiaviridae	fungus	0.517829457364341	0.4114985927991335
+NC_076839.1	Botrytis_cinerea	species	0.9043482684149549	21	93	0.7717391304347826	Botrytis cinerea ourmia-like virus 16	Botourmiaviridae	fungus	0.4846153846153846	0.4114985927991335
+NC_076840.1	Botrytis_cinerea	species	0.8120717030341746	5	93	0.9456521739130435	Botrytis cinerea ourmia-like virus 17	Botourmiaviridae	fungus	0.4705882352941176	0.4114985927991335
+NC_076900.1	Fusarium_graminearum	genus	1.9295398901286485	63	93	0.3152173913043478	Fusarium verticillioides mitovirus 1	Mitoviridae	fungus	0.2262569832402234	0.534149622999374
+NC_076901.1	Fusarium_graminearum	genus	2.1179492610456303	64	93	0.30434782608695654	Fusarium andiyazi mitovirus 1	Mitoviridae	fungus	0.2089761570827489	0.534149622999374
+NC_077046.1	Pyricularia_oryzae	species	0.8124539437852794	14	93	0.8478260869565217	Magnaporthe oryzae botourmiavirus 5	Botourmiaviridae	fungus	0.5976505139500734	0.715121180500286
+NC_077053.1	Pyricularia_oryzae	species	0.8724834751342171	9	93	0.9021739130434783	Magnaporthe oryzae botourmiavirus 6	Botourmiaviridae	fungus	0.6102719033232629	0.715121180500286
+NC_077054.1	Pyricularia_oryzae	species	1.161471638560305	23	93	0.75	Magnaporthe oryzae botourmiavirus 7	Botourmiaviridae	fungus	0.5909090909090909	0.715121180500286
+NC_077093.1	Pyricularia_oryzae	species	1.2277232755161374	21	93	0.7717391304347826	Magnaporthe oryzae botourmiavirus 2	Botourmiaviridae	fungus	0.5848434925864909	0.715121180500286
+NC_077160.1	Botrytis_cinerea	species	0.8531910326953659	6	93	0.9347826086956522	Botrytis cinerea botoulivirus 18	Botourmiaviridae	fungus	0.5052950075642966	0.4114985927991335
+NC_077161.1	Botrytis_cinerea	species	0.5931100318113742	2	93	0.9782608695652174	Botrytis cinerea botoulivirus 19	Botourmiaviridae	fungus	0.4322766570605187	0.4114985927991335
+NC_116288.1	Aspergillus_fumigatus	genus	0.8190046190056475	3	93	0.967391304347826	Aspergillus lentulus totivirus 1	Pseudototiviridae	fungus	0.6878901373283396	0.5971247396203686
+NC_139200.1	Trichomonas_vaginalis	species	1.2114777244814678	24	93	0.7391304347826086	Trichomonas vaginalis virus 5	Pseudototiviridae	parasitic_protist	0.4443956043956044	0.3322089471263283
+NC_139203.1	Fusarium_graminearum	genus	1.5874303596988475	23	93	0.75	Fusarium sambucinum victorivirus 1	Pseudototiviridae	fungus	0.8029925187032418	0.534149622999374
+NC_139204.1	Botrytis_cinerea	species	1.2889612405311026	38	93	0.5869565217391304	Botrytis cinerea victorivirus 2	Pseudototiviridae	fungus	0.5890577507598784	0.4114985927991335

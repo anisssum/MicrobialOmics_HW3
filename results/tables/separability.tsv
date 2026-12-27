@@ -1,0 +1,7 @@
+group_a	group_b	mean_distance
+microsporidium	animal	1.350739419808581
+microsporidium	fungus	1.349316890903577
+microsporidium	mitochondrion	1.4972568815473895
+parasite	animal	1.265495530254659
+fungus	animal	0.944375550110091
+fungus	mitochondrion	1.7025765488492055
