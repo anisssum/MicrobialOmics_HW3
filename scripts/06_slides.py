@@ -173,6 +173,13 @@ def drop_pictures(slide):
             shape._element.getparent().remove(shape._element)
 
 
+def drop_notes(slide):
+    """Remove the slide's notes page entirely, not just its text."""
+    for rid, rel in list(slide.part.rels.items()):
+        if "notesSlide" in rel.reltype:
+            slide.part.drop_rel(rid)
+
+
 def drop_placeholder(slide, idx, n=0):
     try:
         shape = ph(slide, idx, n)
@@ -366,56 +373,8 @@ def build(fig_path):
     for p in bar.text_frame.paragraphs:
         p.alignment = PP_ALIGN.CENTER
 
-    s1.notes_slide.notes_text_frame.text = (
-        "Pathogens coevolve with their hosts, so a virus that replicates inside a "
-        "parasite should carry the parasite's signature rather than the animal's. "
-        "If that signature is strong enough, hyperparasites could be predicted from "
-        "sequence alone. I wanted to do this for microsporidia, but there is a "
-        "problem: asking NCBI about all 53 microsporidian genera returns 172 viral "
-        "records, and exactly two of them name a microsporidium as their host - a "
-        "virus of Antonospora locustae and a parvovirus of Ordospora colligata. Two, "
-        "for a phylum of 1,700 species. The rest are viruses of the animals, from "
-        "co-infection studies. Two is too few to calibrate on and enough to test on, "
-        "so I calibrate the rule where there is data - on "
-        "Leishmania, Trichomonas, Giardia, Cryptosporidium and their viruses - and "
-        "only then point it at microsporidia. The figure shows the panel: 556 viral "
-        "genomes and 111 cellular ones. Note how wide microsporidia spread in GC3, "
-        "from 0.18 to 0.76; that will matter at the end.")
-    s2.notes_slide.notes_text_frame.text = (
-        "I take eight RNA-virus families that each contain viruses of fungi, plants, "
-        "animals and protists, so that comparing hosts does not mean comparing viral "
-        "lineages. Host labels come from the records themselves, not from my "
-        "judgement. Each genome becomes 59 numbers: within every family of codons "
-        "that spell the same amino acid, the share of each codon. That strips out "
-        "which proteins a genome encodes and leaves only how it spells them. Then "
-        "four tests: how high the true host ranks among all candidates; the paired "
-        "parasite-versus-animal comparison, which is the question of the project; "
-        "nucleus versus mitochondrion; and whether any of it survives if I use GC "
-        "alone.")
-    s3.notes_slide.notes_text_frame.text = (
-        "Four findings. First, the signal exists: across 148 viruses whose host is "
-        "in my panel, the true host sits at the 71st percentile against 50 expected, "
-        "p = 0.0001. Second, it is weak: regressing the virus's GC3 on its host's "
-        "gives a slope of 0.23, so a virus moves only a fifth of the way. Third, and "
-        "this is the answer to the question - panel A - only 8 of 18 viruses of "
-        "parasites are closer to their parasite than to the animal, p = 0.76. The "
-        "pattern is not random: it works for Trichomonas and Cryptosporidium, which "
-        "are AT-rich while their host is not, and fails completely for Leishmania, "
-        "whose GC3 is 0.69 while its own virus sits at 0.42, closer to the human. "
-        "Panel B shows why compartment matters more than organism: mitoviruses, which "
-        "translate inside mitochondria, fall to chance against nuclear genomes while "
-        "every cytoplasmic family stays high. Panel C is the application: 19 of the "
-        "80 host-less viruses land on a microsporidium, but their median GC3 is 0.31 "
-        "and 12 of them are mitoviruses. They are AT-rich artefacts, not "
-        "hyperparasites. And the sharpest check of all: both viruses of microsporidia "
-        "that actually exist sit closer to the animal than to their own host. For the "
-        "parvovirus both genomes are real, so that one is firm; for the Antonospora "
-        "virus the host has no annotated genome and the answer depends on which "
-        "relative stands in, so I report it as undecided. The honest conclusion is "
-        "that composition alone cannot call "
-        "a sequence a hyperparasite, and that for microsporidia the search has to go "
-        "back to raw reads from infected hosts, because finished assemblies have "
-        "already had their foreign contigs removed.")
+    for slide in (s1, s2, s3):
+        drop_notes(slide)
 
     out = SLIDES / "Project_3_hyperparasite_codon_usage.pptx"
     prs.save(str(out))
