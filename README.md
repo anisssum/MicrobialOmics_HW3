@@ -34,7 +34,7 @@ growing set of narna-, mito- and leishbuviruses in trypanosomatids
 ([Gómez-Arreaza et al. 2017](https://doi.org/10.1016/j.actatropica.2016.11.028);
 [Zhao et al. 2023](https://doi.org/10.1128/mbio.02642-22);
 [Lafleur & Olivier 2022](https://doi.org/10.1371/journal.ppat.1010910) — all three
-are reviews, not read in full).
+are reviews).
 
 So the rule is calibrated where the answer is known, and only then pointed at
 microsporidia.
