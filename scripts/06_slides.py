@@ -22,6 +22,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+import shutil
+import zipfile
+
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
@@ -83,24 +86,34 @@ def results_figure(path):
     p = stats.binomtest(k, n, 0.5, alternative="greater").pvalue
     ax.set_title(f"A   {k} of {n}, p = {p:.2f}", loc="left", fontweight="bold")
 
-    # b. by viral family
+    # b. each family against its own hosts' typicality
     ax = axs[1]
+    typ = pd.read_csv(TAB / "genome_typicality.tsv", sep="\t").set_index("genome").typicality
     fams = [f for f, g in A.groupby("family") if len(g) >= 5]
-    stat = [(f, *figs.mean_ci(A[A.family == f].percentile), len(A[A.family == f]))
-            for f in fams]
-    stat.sort(key=lambda r: r[1])
-    colors = ["#d1495b" if s[0] == "Mitoviridae" else "#2a78d6" for s in stat]
-    ax.barh(np.arange(len(stat)), [s[1] for s in stat], xerr=[s[2] for s in stat],
-            color=colors, height=0.62, error_kw=dict(lw=0.9, ecolor="#111111", capsize=2))
-    ax.axvline(0.5, ls="--", lw=0.9, color="#6B6B6B")
-    ax.set_yticks(range(len(stat)))
-    ax.set_yticklabels([f"{s[0].replace('viridae', '')} ({s[3]})" for s in stat],
-                       fontsize=7.5)
-    ax.set_xlim(0, 1.06)
+    rows = []
+    for f in fams:
+        grp = A[A.family == f]
+        rows.append((f, grp.percentile.mean(), float(typ[grp.host.unique()].mean())))
+    rows.sort(key=lambda r: r[1] - r[2])
+    y = np.arange(len(rows))
+    ax.barh(y - 0.19, [r[2] for r in rows], height=0.36, color="#c9c8c3",
+            )
+    ax.barh(y + 0.19, [r[1] for r in rows], height=0.36,
+            color=["#d1495b" if r[0] == "Mitoviridae" else "#2a78d6" for r in rows])
+    ax.set_yticks(y)
+    ax.set_yticklabels([r[0].replace("viridae", "") for r in rows], fontsize=8)
+    ax.set_xlim(0, 1.0)
     ax.set_xticks([0, 0.5, 1.0])
-    ax.set_ylim(-0.7, len(stat) - 0.2)
-    ax.set_xlabel("host percentile (95% CI)")
-    ax.set_title("B   Mitoviruses at chance", loc="left", fontweight="bold")
+    ax.tick_params(axis="x", labelsize=7.5)
+    ax.set_ylim(-0.7, len(rows) - 0.3)
+    ax.set_xlabel("percentile of the true host")
+    top_i = len(rows) - 1
+    ax.text(rows[top_i][1] + 0.02, top_i + 0.19, "observed", va="center",
+            fontsize=7, color="#2a78d6")
+    ax.text(rows[top_i][2] + 0.02, top_i - 0.19, "baseline", va="center",
+            fontsize=7, color="#6B6B6B")
+    ax.set_title("B   Mitoviruses fall below\n     their own hosts", loc="left",
+                 fontweight="bold")
 
     # c. the microsporidia screen
     ax = axs[2]
@@ -274,21 +287,23 @@ def build(fig_path):
                                                  "Fig1_composition_space.png")),
                                 Inches(1.40), Inches(2.20), width=Inches(7.20))
     pic.name = "Fig1"
+    textbox(s1, 0.18, 4.86, 1.15, 0.44,
+            [[("Anna Chesnokova", {}), ], [("github.com/anisssum", {})]], size=8)
     textbox(s1, 1.40, 4.90, 7.20, 0.24,
-            [[("556 viral genomes against 111 cellular ones, including 47 microsporidia, "
-               "16 mitochondria, and the two viruses of microsporidia that exist.", {})]],
+            [[("556 viral genomes in 133 homology clusters against 111 cellular ones, "
+               "including 47 microsporidia and 16 mitochondria.", {})]],
             size=8, align=PP_ALIGN.CENTER)
 
     # ---------------------------------------------------------- slide 2
     drop_pictures(s2)
-    set_text(ph(s2, 0), ["Methods: one number per genome pair, and four tests"])
+    set_text(ph(s2, 0), ["Methods: one number per genome pair, and five tests"])
     left = ph(s2, 2)
     left.left, left.top, left.width, left.height = (Inches(0.18), Inches(0.70),
                                                     Inches(4.35), Inches(4.35))
     set_text(left, [
         [("Data.", {"bold": True, "size": 10.5}),
          (" Eight RefSeq families that each contain viruses of several kingdoms "
-          "(Totiviridae, Pseudototiviridae, Narnaviridae, Mitoviridae, Partitiviridae, "
+          "(Orthototiviridae, Pseudototiviridae, Narnaviridae, Mitoviridae, Partitiviridae, "
           "Botourmiaviridae, Leishbuviridae, Picobirnaviridae), so the host comparison "
           "is controlled for viral phylogeny.", {"size": 10})],
         [("Labels.", {"bold": True, "size": 10.5, "space": 6}),
@@ -299,19 +314,20 @@ def build(fig_path):
          (" the share of every codon within its synonymous family, 59 numbers. It "
           "says how a genome spells its proteins, not which proteins it encodes.",
           {"size": 10})],
-        [("Tests.", {"bold": True, "size": 10.5, "space": 6}),
-         (" rank of the true host among 93 genomes; paired parasite-versus-animal "
-          "comparison; nucleus versus mitochondrion; and the same ranking with GC "
-          "alone. 9,999 permutations, seed 42.", {"size": 10})],
+        [("Baseline and unit.", {"bold": True, "size": 10.5, "space": 6}),
+         (" a central genome scores high against any virus, so the null is the same "
+          "hosts dealt to the wrong viruses. And 148 viruses come from 23 host "
+          "genomes, so every test is also reported per host. 9,999 permutations, "
+          "seed 42; ~25 comparisons, uncorrected.", {"size": 10})],
     ], size=10)
     drop_placeholder(s2, 1)
     drop_placeholder(s2, 3)
 
     steps = [
         ("1   556 viral + 111 cellular genomes", "coding sequences via NCBI E-utilities"),
-        ("2   59-number codon vector each", "share of each codon within its family"),
-        ("3   distance to every candidate host", "Euclidean, 51,522 virus-genome pairs"),
-        ("4   rank the true host", "A: does composition point at the host at all?"),
+        ("2   678 proteins \u2192 152 homology groups", "133 clusters of genomes: the unit of independence"),
+        ("3   59-number codon vector each", "share of each codon within its family"),
+        ("4   rank the true host", "against a baseline matched to the panel, not 0.5"),
         ("5   parasite or animal?", "B: the question the project asks"),
     ]
     y = 0.80
@@ -324,27 +340,29 @@ def build(fig_path):
 
     # ---------------------------------------------------------- slide 3
     drop_pictures(s3)
-    set_text(ph(s3, 0), ["Results: the signal is real, and far too weak to use"])
+    set_text(ph(s3, 0), ["Results: the trace is real, and smaller than it looks"])
     body = ph(s3, 2)
     body.left, body.top, body.width, body.height = (Inches(0.18), Inches(0.72),
                                                     Inches(2.42), Inches(3.40))
     set_text(body, [
         [("The host is findable", {"bold": True, "size": 10, "color": BLUE})],
-        [("true host at percentile 0.72 vs 0.50 by chance, p = 0.0001 (n = 147)",
+        [("true host at percentile 0.71 against a panel-matched baseline of 0.67, "
+          "p = 0.005 (n = 148)", {"size": 9})],
+        [("but not per host genome", {"bold": True, "size": 10, "space": 5,
+                                      "color": ORANGE})],
+        [("those 148 viruses come from 23 hosts; collapsed, 0.62 vs 0.58, p = 0.21",
           {"size": 9})],
-        [("but only a fifth of the way", {"bold": True, "size": 10, "space": 5})],
-        [("virus GC3 on host GC3: slope 0.22", {"size": 9})],
-        [("Parasite or animal: no", {"bold": True, "size": 10, "space": 5,
-                                     "color": ORANGE})],
-        [("8 of 18, p = 0.76. Works where the parasite is AT-rich, fails for "
-          "GC-rich Leishmania", {"size": 9})],
-        [("Compartment beats organism", {"bold": True, "size": 10, "space": 5})],
-        [("mitoviruses, which translate in mitochondria, sit at chance",
-          {"size": 9})],
-        [("And on the real thing: 0 of 2", {"bold": True, "size": 10, "space": 5,
-                                            "color": RED})],
-        [("both viruses of microsporidia that exist sit closer to the animal",
-          {"size": 9})],
+        [("Parasite or animal: no answer", {"bold": True, "size": 10, "space": 5,
+                                            "color": ORANGE})],
+        [("8 of 18, and 11 of 18 under another geometry; the test could only have "
+          "caught a rule working 78% of the time", {"size": 9})],
+        [("Compartment beats organism", {"bold": True, "size": 10, "space": 5,
+                                         "color": BLUE})],
+        [("mitoviruses land below their own hosts' baseline; every cytoplasmic "
+          "family lands above it", {"size": 9})],
+        [("And on the real thing", {"bold": True, "size": 10, "space": 5,
+                                    "color": RED})],
+        [("both viruses of microsporidia sit closer to the animal", {"size": 9})],
     ], size=9)
     drop_placeholder(s3, 1)
     drop_placeholder(s3, 3)
@@ -353,21 +371,20 @@ def build(fig_path):
                                 width=Inches(7.0))
     pic.name = "Fig results"
     textbox(s3, 2.78, 2.98, 7.0, 0.24,
-            [[("A: viruses of parasites, by parasite genus.   B: host percentile by "
-               "viral family.   C: the microsporidia screen.", {})]], size=8)
+            [[("A: viruses of parasites, by genus.   B: each family against its own hosts' "
+               "baseline.   C: the microsporidia screen.", {})]], size=8)
     textbox(s3, 2.78, 3.26, 7.0, 0.60,
-            [[("Three quarters of the distance is |\u0394GC3| alone (r\u00b2 = 0.75); "
-               "codon usage reaches 0.72 against 0.64 for GC. 18 pairs is a small "
-               "sample, and variant mitochondrial codes are dropped rather than "
-               "reassigned.", {})]], size=7.5)
+            [[("Three quarters of the distance is |\u0394GC3| alone. Per host genome the "
+               "codon vector gains +0.05 over its baseline, GC alone +0.04. "
+               "~25 comparisons, uncorrected; 23 independent hosts.", {})]], size=7.5)
 
     bar = box(s3, 0.18, 4.14, 9.55, 0.78, [
         [("Conclusion", {"bold": True, "size": 11, "color": RGBColor(0xEB, 0x8A, 0x34)})],
-        [("Coevolution does leave a compositional trace, but a virus moves only a "
-          "fifth of the way toward its host, while the gap between a parasite and its "
-          "animal is smaller than that. Both real viruses of microsporidia are closer "
-          "to the animal than to their own host, and all 19 screen hits are AT-rich "
-          "artefacts.", {"size": 9.5, "color": RGBColor(0xFF, 0xFF, 0xFF)})],
+        [("Coevolution leaves a compositional trace of the order of hundredths of a "
+          "percentile point, and it is not separable from which hosts have been "
+          "sequenced most. Composition alone cannot call a sequence a hyperparasite. "
+          "What survives is about compartment, not organism: a virus tracks where it "
+          "translates.", {"size": 9.5, "color": RGBColor(0xFF, 0xFF, 0xFF)})],
     ], NAVY, name="Conclusion")
     bar.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
     for p in bar.text_frame.paragraphs:
@@ -378,8 +395,23 @@ def build(fig_path):
 
     out = SLIDES / "Project_3_hyperparasite_codon_usage.pptx"
     prs.save(str(out))
+    rename_template_author(out)
     print("saved", out, "slides:", len(Presentation(str(out)).slides))
     return out
+
+
+def rename_template_author(path, old="Daniil Smutin", new="Anna Chesnokova"):
+    """The course template carries its author's name in the slide master's footer.
+    It is not the author of these slides, so it is replaced."""
+    tmp = path.with_suffix(".tmp.pptx")
+    with zipfile.ZipFile(path) as src, zipfile.ZipFile(
+            tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            data = src.read(item.filename)
+            if item.filename.endswith(".xml") and old.encode() in data:
+                data = data.replace(old.encode(), new.encode())
+            dst.writestr(item, data)
+    shutil.move(str(tmp), str(path))
 
 
 if __name__ == "__main__":

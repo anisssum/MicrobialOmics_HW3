@@ -163,7 +163,7 @@ if __name__ == "__main__":
     with open(OUT / "viruses_labelled.tsv", "w") as fh:
         fh.write("\t".join(cols) + "\n")
         for rec in rows:
-            fh.write("\t".join(str(rec.get(c, "")).replace("\t", " ") for c in cols) + "\n")
+            fh.write("\t".join(" ".join(str(rec.get(c, "")).split()) for c in cols) + "\n")
 
     from collections import Counter
     for cls, n in Counter(r["host_class"] for r in rows).most_common():

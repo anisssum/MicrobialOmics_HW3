@@ -1,9 +1,12 @@
 name: microsporidia-viruses
 channels:
   - conda-forge
+  - bioconda
 dependencies:
   - python=3.11
   - numpy>=1.24
   - pandas>=2.0
   - scipy>=1.11
   - matplotlib>=3.7
+  - python-pptx>=0.6.21
+  - mmseqs2>=14

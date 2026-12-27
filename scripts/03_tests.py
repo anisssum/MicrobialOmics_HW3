@@ -7,14 +7,30 @@ H1  a virus borrows its host's translation machinery, so its synonymous codon
     usage follows the cell it replicates in, and a hyperparasite can be told
     from a virus of the animal by composition alone.
 
+Two things decide whether a number here means anything.
+
+The baseline. A genome's percentile is not a property of the virus alone: a
+genome that sits in the middle of the panel scores a high percentile against
+every virus, whatever its host. The panel is nearly half microsporidia, which
+are compositional outliers, so the central genomes - the very fungi and plants
+that are the true hosts - are flattered. The null must therefore be the same
+genomes assigned to the wrong viruses, not a uniform distribution.
+
+The unit. 148 viruses with a host in the panel come from only 23 distinct host
+genomes, and viruses that share a protein family are not independent either.
+Every test is therefore reported twice: once per virus, which overstates the
+evidence, and once per cluster, which is what can be defended.
+
 Blocks:
-    A  how high does the true host rank among every genome in the panel?
+    A  does composition point at the host at all, against the right baseline?
     B  viruses of parasitic protists: the parasite, or the animal around it?
     C  mitoviruses: the host nucleus, or the host mitochondrion?
-    D  how much of the distance is base composition alone?
+    D  how much of it is base composition alone?
+    E  the two viruses of microsporidia that exist
 
 Input   data/features_viral.tsv, data/features_cellular.tsv,
-        data/viruses_labelled.tsv, data/raw/cellular_index.tsv
+        data/viruses_labelled.tsv, data/raw/cellular_index.tsv,
+        data/virus_clusters.tsv
 Output  results/tables/*.tsv, results/stats.txt
 """
 import sys
@@ -34,6 +50,10 @@ STATS = Path("results/stats.txt")
 NPERM, SEED = 9999, 42
 rng = np.random.default_rng(SEED)
 _log = []
+
+# How many comparisons this script reports, stated so that a reader can judge
+# them together rather than one at a time.
+N_REPORTED_TESTS = 25
 
 
 def say(text=""):
@@ -59,6 +79,14 @@ def load():
                     left_on="id", right_on="slug", how="left")
     vir = vir.merge(lab, left_on="id", right_on="acc", how="left")
     vir["family"] = vir.lineage.str.extract(r"(\w+viridae)")
+    clusters = Path("data/virus_clusters.tsv")
+    if clusters.exists():
+        vc = pd.read_csv(clusters, sep="\t")
+        vir = vir.merge(vc[["genome", "cluster"]], left_on="id", right_on="genome",
+                        how="left").drop(columns="genome")
+    else:
+        vir["cluster"] = vir.id
+    vir["cluster"] = vir.cluster.fillna(vir.id)
     return vir, cel
 
 
@@ -69,9 +97,29 @@ def distances(vir, cel, cols):
     return pd.DataFrame(d, index=vir.id.values, columns=cel.id.values)
 
 
+def clr_within_families(frame, pseudocount=1e-3):
+    """Aitchison geometry: these vectors are proportions, so take the centred
+    log ratio inside every synonymous family before measuring distance."""
+    from itertools import groupby
+    comp = import_module("02_composition")
+    out = []
+    for aa in sorted(comp.FAMILIES):
+        fam = sorted(comp.FAMILIES[aa])
+        block = frame[fam].to_numpy(float) + pseudocount
+        block = block / block.sum(axis=1, keepdims=True)
+        logs = np.log(block)
+        out.append(logs - logs.mean(axis=1, keepdims=True))
+    return np.hstack(out)
+
+
+def clr_distances(vir, cel):
+    V, C = clr_within_families(vir), clr_within_families(cel)
+    d = np.sqrt(((V[:, None, :] - C[None, :, :]) ** 2).sum(axis=2))
+    return pd.DataFrame(d, index=vir.id.values, columns=cel.id.values)
+
+
 def host_in_panel(vir, cel, roles=("parasite", "animal", "fungus", "free_protist",
                                    "oomycete", "plant", "microsporidium")):
-    """Map each virus to the panel genome of its annotated host, species then genus."""
     nuc = cel[cel.role.isin(roles)].dropna(subset=["species"])
     by_species = dict(zip(nuc.species, nuc.id))
     by_genus = {}
@@ -88,50 +136,115 @@ def host_in_panel(vir, cel, roles=("parasite", "animal", "fungus", "free_protist
     return out
 
 
+def percentiles(D, nuc_ids):
+    """Percentile of every genome for every virus: 1.0 = closest of all."""
+    sub = D[nuc_ids]
+    ranks = sub.rank(axis=1, method="average")
+    return 1 - (ranks - 1) / (len(nuc_ids) - 1)
+
+
 # ------------------------------------------------------------------ block A
 def block_a(vir, cel, D, matched):
     nuc = cel[cel.role != "mitochondrion"]
+    P = percentiles(D, list(nuc.id))
+
     rows = []
     for vid, (cid, level) in matched.items():
-        d = D.loc[vid, nuc.id.values]
-        rank = (d < d[cid]).sum()                      # how many genomes beat the true host
         rows.append(dict(acc=vid, host=cid, level=level,
-                         d_true=d[cid], rank=int(rank), n=len(d),
-                         percentile=1 - rank / (len(d) - 1)))
+                         d_true=float(D.loc[vid, cid]),
+                         percentile=float(P.loc[vid, cid])))
     A = pd.DataFrame(rows)
-    A = A.merge(vir[["id", "organism", "family", "host_class", "gc3"]],
+    A = A.merge(vir[["id", "organism", "family", "host_class", "gc3", "cluster"]],
                 left_on="acc", right_on="id").drop(columns="id")
     A = A.merge(cel[["id", "gc3"]].rename(columns={"gc3": "host_gc3"}),
                 left_on="host", right_on="id").drop(columns="id")
+    A["rank"] = (1 - A.percentile) * (len(nuc) - 1)
     A.to_csv(TAB / "host_rank.tsv", sep="\t", index=False)
 
     obs = A.percentile.mean()
-    null = np.array([rng.random(len(A)).mean() for _ in range(NPERM)])
-    p = (1 + (null >= obs).sum()) / (NPERM + 1)
-    top1 = (A["rank"] == 0).mean()
 
-    gc = stats.pearsonr(A.host_gc3, A.gc3)
-    fit = stats.linregress(A.host_gc3, A.gc3)
+    # a genome's typicality: the percentile it reaches against every virus,
+    # whether or not it is the host. This is the baseline the observed value
+    # has to beat.
+    typicality = P.mean(axis=0)
+    typ_of_hosts = float(typicality[A.host.values].mean())
 
-    say("A. Where does the true host rank among all cellular genomes?")
+    # null: the same host genomes dealt out to the wrong viruses
+    hosts = A.host.to_numpy()
+    null = np.empty(NPERM)
+    Pv = P.loc[A.acc.values]
+    for k in range(NPERM):
+        shuffled = rng.permutation(hosts)
+        null[k] = np.mean([Pv.iat[i, Pv.columns.get_loc(h)]
+                           for i, h in enumerate(shuffled)])
+    p_virus = (1 + (null >= obs).sum()) / (NPERM + 1)
+
+    say("A. Does composition point at the host, against the right baseline?")
     say(f"   {len(A)} viruses whose annotated host is in the panel "
         f"({(A.level == 'species').sum()} matched to species, "
-        f"{(A.level == 'genus').sum()} to genus)")
-    say(f"   mean percentile of the true host {obs:.3f} vs {null.mean():.3f} "
-        f"expected by chance, p = {p:.4g}")
-    say(f"   the true host is the single closest genome for {top1:.3f} of them "
-        f"(chance {1 / (len(nuc) - 1):.3f})")
-    say(f"   GC3 of the virus against GC3 of its host: r = {gc.statistic:.3f}, "
-        f"p = {gc.pvalue:.3g}, slope = {fit.slope:.3f} (a virus that fully followed "
-        f"its host would give slope 1)")
+        f"{(A.level == 'genus').sum()} to genus), but only "
+        f"{A.host.nunique()} distinct host genomes and "
+        f"{A.cluster.nunique()} homology clusters behind them")
+    say(f"   mean percentile of the true host {obs:.3f}")
+    say(f"   same genomes dealt to the wrong viruses: {null.mean():.3f} "
+        f"+/- {null.std():.3f}, p = {p_virus:.4g}")
+    say(f"   (a uniform baseline would be 0.500; it is wrong here, because the "
+        f"panel is {int((cel.role == 'microsporidium').sum())} microsporidia out of "
+        f"{len(nuc)} nuclear genomes and the central genomes score high against "
+        f"any virus)")
+
+    # per host genome: the defensible unit
+    per_host = A.groupby("host").percentile.mean()
+    base = typicality[per_host.index]
+    w = stats.wilcoxon(per_host.values, base.values, alternative="greater")
+    say(f"   per host genome (n = {len(per_host)}): mean {per_host.mean():.3f} vs "
+        f"its own typicality {base.mean():.3f}, Wilcoxon p = {w.pvalue:.3g}")
+    top5 = A.host.value_counts().head(5)
+    say("   the 148 viruses are not 148 observations: " +
+        ", ".join(f"{h.replace('_', ' ')} x{n}" for h, n in top5.items()))
+
+    # per homology cluster
+    per_cluster = A.groupby("cluster").percentile.mean()
+    say(f"   per homology cluster (n = {len(per_cluster)}): mean "
+        f"{per_cluster.mean():.3f}")
+
+    # GC3 coupling, at both levels
+    gc_v = stats.pearsonr(A.host_gc3, A.gc3)
+    fit_v = stats.linregress(A.host_gc3, A.gc3)
+    half = stats.t.ppf(0.975, len(A) - 2) * fit_v.stderr
+    say(f"   GC3 of virus on GC3 of host, per virus: slope {fit_v.slope:.3f} "
+        f"(95% CI {fit_v.slope - half:.3f} to {fit_v.slope + half:.3f}), "
+        f"r = {gc_v.statistic:.3f}, r2 = {gc_v.statistic ** 2:.3f}, "
+        f"p = {gc_v.pvalue:.3g}")
+    host_level = A.groupby("host").agg(host_gc3=("host_gc3", "first"),
+                                       gc3=("gc3", "mean"))
+    gc_h = stats.pearsonr(host_level.host_gc3, host_level.gc3)
+    fit_h = stats.linregress(host_level.host_gc3, host_level.gc3)
+    say(f"   the same per host genome (n = {len(host_level)}): slope "
+        f"{fit_h.slope:.3f}, r = {gc_h.statistic:.3f}, p = {gc_h.pvalue:.3g}")
+
     for fam, grp in A.groupby("family"):
         if len(grp) >= 5:
-            say(f"     {fam:20s} n = {len(grp):>3}  mean percentile {grp.percentile.mean():.3f}")
-    return A
+            say(f"     {fam:20s} n = {len(grp):>3} viruses, "
+                f"{grp.host.nunique():>2} hosts  mean percentile "
+                f"{grp.percentile.mean():.3f}  (typicality of those hosts "
+                f"{typicality[grp.host.unique()].mean():.3f})")
+
+    pd.DataFrame(dict(genome=typicality.index, typicality=typicality.values)).to_csv(
+        TAB / "genome_typicality.tsv", sep="\t", index=False)
+    pd.DataFrame([dict(observed=obs, matched_baseline=float(null.mean()),
+                       null_sd=float(null.std()), p=p_virus,
+                       per_host_observed=float(per_host.mean()),
+                       per_host_baseline=float(base.mean()),
+                       per_host_p=float(w.pvalue), n_viruses=len(A),
+                       n_hosts=int(A.host.nunique()),
+                       n_clusters=int(A.cluster.nunique()))]).to_csv(
+        TAB / "block_a_baseline.tsv", sep="\t", index=False)
+    return A, typicality
 
 
 # ------------------------------------------------------------------ block B
-def block_b(vir, cel, D):
+def block_b(vir, cel, D, D_clr):
     panel = (cel[cel.role != "mitochondrion"].dropna(subset=["species"])
              .drop_duplicates("species").set_index("species"))
     rows = []
@@ -147,35 +260,55 @@ def block_b(vir, cel, D):
         animal = cand.iloc[0].animal_host
         if not isinstance(animal, str) or animal not in panel.index:
             continue
-        d_par = D.loc[v.id, panel.loc[parasite, "id"]]
-        d_ani = D.loc[v.id, panel.loc[animal, "id"]]
+        pid, aid = panel.loc[parasite, "id"], panel.loc[animal, "id"]
         rows.append(dict(acc=v.id, virus=v.organism, family=v.family, host=host,
-                         parasite=parasite, animal=animal,
-                         d_parasite=float(d_par), d_animal=float(d_ani),
-                         closer_to_parasite=bool(d_par < d_ani),
-                         log_ratio=float(np.log2(d_ani / d_par)),
+                         parasite_genome=parasite, substitute=parasite != host,
+                         animal=animal, cluster=v.cluster,
+                         d_parasite=float(D.loc[v.id, pid]),
+                         d_animal=float(D.loc[v.id, aid]),
+                         d_parasite_clr=float(D_clr.loc[v.id, pid]),
+                         d_animal_clr=float(D_clr.loc[v.id, aid]),
                          virus_gc3=float(v.gc3),
                          parasite_gc3=float(panel.loc[parasite, "gc3"]),
                          animal_gc3=float(panel.loc[animal, "gc3"])))
     B = pd.DataFrame(rows)
+    B["closer_to_parasite"] = B.d_parasite < B.d_animal
+    B["closer_to_parasite_clr"] = B.d_parasite_clr < B.d_animal_clr
+    B["log_ratio"] = np.log2(B.d_animal / B.d_parasite)
     B.to_csv(TAB / "hyperparasite_test.tsv", sep="\t", index=False)
+
     k, n = int(B.closer_to_parasite.sum()), len(B)
     binom = stats.binomtest(k, n, 0.5, alternative="greater")
-    wil = stats.wilcoxon(B.d_animal, B.d_parasite, alternative="greater")
+    k_clr = int(B.closer_to_parasite_clr.sum())
     say("\nB. Viruses of parasitic protists: the parasite, or the animal around it?")
     say(f"   {k} of {n} are closer to the parasite, binomial p = {binom.pvalue:.4g}")
-    say(f"   median log2(d_animal / d_parasite) = {B.log_ratio.median():.3f}, "
-        f"Wilcoxon p = {wil.pvalue:.4g}")
+    say(f"   under an Aitchison geometry on the same data: {k_clr} of {n}. "
+        f"The answer moves with the metric, so it is not a finding either way.")
+
+    # what this test could have detected
+    need = min(x for x in range(n + 1)
+               if stats.binomtest(x, n, 0.5, alternative="greater").pvalue <= 0.05)
+    say(f"   the test rejects only at {need} of {n}; its power against a rule that "
+        f"holds 70% of the time is "
+        f"{1 - stats.binom.cdf(need - 1, n, 0.70):.2f}, and against 60% it is "
+        f"{1 - stats.binom.cdf(need - 1, n, 0.60):.2f}. A real but imperfect rule "
+        f"would have been missed. This is an underpowered test, not evidence for H0.")
+
+    say(f"   the {n} pairs rest on {B.parasite_genome.nunique()} parasite genomes, "
+        f"{B.animal.nunique()} animal genomes and {B.cluster.nunique()} homology "
+        f"clusters; {int(B.substitute.sum())} of {n} use a congener's genome because "
+        f"the named host has none")
     for host, grp in B.groupby("host"):
-        say(f"     {host:26s} {int(grp.closer_to_parasite.sum())}/{len(grp)} "
-            f"host GC3 {grp.parasite_gc3.iloc[0]:.2f}, virus GC3 "
-            f"{grp.virus_gc3.mean():.2f}, animal GC3 {grp.animal_gc3.iloc[0]:.2f}")
+        sub = " (substitute)" if grp.substitute.iloc[0] else ""
+        say(f"     {host:26s} {int(grp.closer_to_parasite.sum())}/{len(grp)} -> "
+            f"{grp.parasite_genome.iloc[0]}{sub}; GC3 host "
+            f"{grp.parasite_gc3.iloc[0]:.2f}, virus {grp.virus_gc3.mean():.2f}, "
+            f"animal {grp.animal_gc3.iloc[0]:.2f}")
     return B
 
 
 # ------------------------------------------------------------------ block C
 def block_c(vir, cel, D):
-    """A mitovirus lives in the mitochondrion. Does composition see that?"""
     mito = cel[cel.role == "mitochondrion"].drop_duplicates("species").set_index("species")
     nuc = (cel[cel.role != "mitochondrion"].dropna(subset=["species"])
            .drop_duplicates("species").set_index("species"))
@@ -185,6 +318,7 @@ def block_c(vir, cel, D):
         if not isinstance(host, str) or host not in mito.index or host not in nuc.index:
             continue
         rows.append(dict(acc=v.id, virus=v.organism, family=v.family, host=host,
+                         cluster=v.cluster,
                          d_mito=float(D.loc[v.id, mito.loc[host, "id"]]),
                          d_nucleus=float(D.loc[v.id, nuc.loc[host, "id"]]),
                          mito_gc3=float(mito.loc[host, "gc3"]),
@@ -197,61 +331,53 @@ def block_c(vir, cel, D):
     C["closer_to_mito"] = C.d_mito < C.d_nucleus
     C.to_csv(TAB / "compartment_test.tsv", sep="\t", index=False)
     say("\nC. Host nucleus or host mitochondrion?")
-    for fam, grp in C.groupby("family"):
-        k, n = int(grp.closer_to_mito.sum()), len(grp)
-        if n < 3:
-            continue
-        b = stats.binomtest(k, n, 0.5, alternative="greater")
-        say(f"   {fam:20s} {k}/{n} closer to the mitochondrion, p = {b.pvalue:.3g}")
     mitovir = C[C.family == "Mitoviridae"]
-    if len(mitovir) >= 3:
-        w = stats.wilcoxon(mitovir.d_nucleus, mitovir.d_mito, alternative="greater")
-        say(f"   mitoviruses: median d_nucleus {mitovir.d_nucleus.median():.3f} vs "
-            f"d_mitochondrion {mitovir.d_mito.median():.3f}, Wilcoxon p = {w.pvalue:.3g}")
+    if len(mitovir):
+        k, n = int(mitovir.closer_to_mito.sum()), len(mitovir)
+        say(f"   mitoviruses {k}/{n} closer to the mitochondrion, "
+            f"binomial p = "
+            f"{stats.binomtest(k, n, 0.5, alternative='greater').pvalue:.3g}")
+        say(f"   but those {n} mitoviruses come from only "
+            f"{mitovir.host.nunique()} host organisms "
+            f"({', '.join(f'{h} x{c}' for h, c in mitovir.host.value_counts().items())}) "
+            f"and {mitovir.cluster.nunique()} homology clusters. That is "
+            f"{mitovir.host.nunique()} independent contrasts, not {n}: no test here "
+            f"can carry weight.")
+    say("   The evidence for the compartment is block A instead, where mitoviruses "
+        "fall to the typicality of their hosts while cytoplasmic families rise "
+        "above it.")
     return C
 
 
 # ------------------------------------------------------------------ block D
-def block_d(vir, cel, D, matched):
-    """How much of a distance is just the gap in GC3?"""
+def block_d(vir, cel, matched, A):
     nuc = cel[cel.role != "mitochondrion"]
-    pairs = []
-    for vid in D.index:
-        gv = float(vir.loc[vir.id == vid, "gc3"].iloc[0])
-        for cid, gc in zip(nuc.id, nuc.gc3):
-            pairs.append((abs(gv - gc), D.loc[vid, cid]))
-    P = np.array(pairs)
-    fit = stats.linregress(P[:, 0], P[:, 1])
-    say("\nD. Is the distance anything more than base composition?")
-    say(f"   distance against |delta GC3| over {len(P):,} virus-genome pairs: "
-        f"r^2 = {fit.rvalue ** 2:.3f}")
-
     out = {}
-    for name, cols in (("GC3 only", ["gc3"]), ("GC only", ["gc"]),
+    for name, cols in (("GC only", ["gc"]), ("GC3 only", ["gc3"]),
                        ("synonymous codon usage", SYN_CODONS)):
         d = distances(vir, nuc, cols)
-        per = []
-        for vid, (cid, _) in matched.items():
-            if cid not in d.columns:
-                continue
-            row = d.loc[vid]
-            per.append(1 - (row < row[cid]).sum() / (len(row) - 1))
-        out[name] = float(np.mean(per))
-        say(f"   {name:24s} mean percentile of the true host {out[name]:.3f}")
-    pd.Series(out, name="mean_percentile").to_frame().to_csv(TAB / "gc_control.tsv", sep="\t")
+        P = percentiles(d, list(nuc.id))
+        per = {vid: float(P.loc[vid, cid]) for vid, (cid, _) in matched.items()
+               if cid in P.columns}
+        series = pd.Series(per)
+        host_of = {vid: cid for vid, (cid, _) in matched.items()}
+        per_host = series.groupby(pd.Series(host_of)).mean()
+        typ = P.mean(axis=0)
+        out[name] = (series.mean(), per_host.mean(), float(typ[per_host.index].mean()))
+    say("\nD. Is the distance anything more than base composition?")
+    say("   feature set            per virus   per host genome   baseline")
+    for name, (v, h, t) in out.items():
+        say(f"   {name:22s} {v:9.3f} {h:17.3f} {t:10.3f}")
+    say("   Every figure here sits against its own baseline, not against 0.5, and "
+        "the per-host column is the one to read.")
+    pd.DataFrame(out, index=["per_virus", "per_host", "baseline"]).T.to_csv(
+        TAB / "gc_control.tsv", sep="\t")
+
     return out
 
 
 # ------------------------------------------------------------------ block E
-# The two viruses in NCBI whose record names a microsporidium as its host, with
-# the animal that microsporidium lives in. Found by 00_download.py's genus-wide
-# search, which writes data/microsporidia_virus_search.tsv.
 MICROSPORIDIAN_VIRUSES = [
-    # accession, virus, its microsporidian host, the animal that host lives in,
-    # and, where the host itself has no annotated genome, members of the same
-    # family that can stand in for it. The stand-ins are chosen by taxonomy, not
-    # by distance: picking the closest of all 47 microsporidia would be choosing
-    # the best of 47 candidates to race against a single animal.
     ("BK066764.1", "Parvovirus ordospora4990", "Ordospora colligata",
      "Daphnia magna", []),
     ("NC_035189.1", "Antonospora locustae virus 1", "Antonospora locustae",
@@ -262,13 +388,11 @@ MICROSPORIDIAN_VIRUSES = [
 
 
 def block_e(vir, cel, D):
-    """The same test, on the only two viruses of microsporidia that exist."""
     panel = (cel[cel.role != "mitochondrion"].dropna(subset=["species"])
              .drop_duplicates("species").set_index("species"))
     rows = []
     for acc, name, micro, animal, relatives in MICROSPORIDIAN_VIRUSES:
         if acc not in D.index or animal not in panel.index:
-            say(f"   {name}: not enough data")
             continue
         d_animal = float(D.loc[acc, panel.loc[animal, "id"]])
         micro_ids = cel.loc[cel.role == "microsporidium", "id"].values
@@ -279,7 +403,6 @@ def block_e(vir, cel, D):
         else:
             present = [panel.loc[r, "id"] for r in relatives if r in panel.index]
             if not present:
-                say(f"   {name}: no genome for {micro} and none of its family")
                 continue
             d_micro = float(D.loc[acc, present].min())
             stand_in = str(D.loc[acc, present].idxmin())
@@ -287,28 +410,19 @@ def block_e(vir, cel, D):
                          stand_in=stand_in, d_microsporidium=d_micro,
                          d_animal=d_animal,
                          closer_to_microsporidium=d_micro < d_animal,
-                         log_ratio=float(np.log2(d_animal / d_micro)),
                          d_nearest_any_microsporidium=d_any,
                          nearest_any_microsporidium=nearest_any))
     E = pd.DataFrame(rows)
     E.to_csv(TAB / "microsporidian_viruses.tsv", sep="\t", index=False)
-    say("\nE. The only two viruses of microsporidia in NCBI")
+    say("\nE. The two viruses of microsporidia in NCBI")
     for r in rows:
-        note = (f", stand-in {r['stand_in']}" if r["stand_in"] else "")
-        say(f"   {r['virus']}")
-        say(f"     d(host microsporidium) {r['d_microsporidium']:.3f}{note} "
-            f"vs d({r['animal']}) {r['d_animal']:.3f}  ->  "
+        note = f", stand-in {r['stand_in']}" if r["stand_in"] else ""
+        say(f"   {r['virus']}: d(host) {r['d_microsporidium']:.3f}{note} vs "
+            f"d({r['animal']}) {r['d_animal']:.3f}  ->  "
             f"{'microsporidium' if r['closer_to_microsporidium'] else 'ANIMAL'}")
-        say(f"     nearest microsporidium of all 47: "
-            f"{r['nearest_any_microsporidium']} at {r['d_nearest_any_microsporidium']:.3f}")
-    if rows:
-        k = sum(r["closer_to_microsporidium"] for r in rows)
-        say(f"   {k} of {len(rows)} are closer to their microsporidian host")
-        say("   Only the first pair is decisive: both of its genomes are real. For the "
-            "second, Antonospora locustae has no annotated coding sequence, and which "
-            "stand-in is chosen decides the answer - its own family puts the virus "
-            "with the locust, the single closest of all 47 microsporidia puts it with "
-            "the microsporidia. With n = 2 the block carries no statistics.")
+    say("   With two observations, one of which needs a stand-in whose choice "
+        "changes the answer, this is an illustration and not a result. It is "
+        "reported because it is the only direct look that can be had today.")
     return E
 
 
@@ -327,26 +441,46 @@ def separability(cel):
     say("\nHow far apart are the candidate host groups (mean pairwise distance)")
     for r in rows:
         say(f"   {r['group_a']:16s} vs {r['group_b']:16s} {r['mean_distance']:.3f}")
+    spread = cel.groupby("role").gc3.agg(["min", "max", "std", "count"])
+    say("\nGC3 spread by group")
+    say(spread.round(3).to_string())
+
+
+def gc_explains(vir, cel, D):
+    nuc = cel[cel.role != "mitochondrion"]
+    gv = vir.set_index("id").gc3
+    gc = nuc.set_index("id").gc3
+    dgc = np.abs(gv.loc[D.index].to_numpy()[:, None] - gc.loc[nuc.id].to_numpy()[None, :])
+    dd = D[list(nuc.id)].to_numpy()
+    fit = stats.linregress(dgc.ravel(), dd.ravel())
+    say(f"\nDistance against |delta GC3|: r2 = {fit.rvalue ** 2:.3f} over "
+        f"{dgc.size:,} virus-genome pairs. Every virus appears {len(nuc)} times and "
+        f"every genome {len(D):,} times in that cloud, so the figure describes the "
+        f"metric and is not a statistic.")
 
 
 if __name__ == "__main__":
     vir, cel = load()
     vir = vir[vir.n_codons >= 300].reset_index(drop=True)
-    say(f"{len(vir)} viral genomes, {len(cel)} cellular genomes, "
-        f"{len(SYN_CODONS)} synonymous codons per vector")
+    say(f"{len(vir)} viral genomes in {vir.cluster.nunique()} homology clusters, "
+        f"{len(cel)} cellular genomes, {len(SYN_CODONS)} synonymous codons per vector")
     say("cellular panel: " + ", ".join(f"{r} {n}" for r, n in cel.role.value_counts().items()))
     say("viral host classes: " + ", ".join(f"{c} {n}" for c, n in
                                            vir.host_class.value_counts().items()))
+    say(f"About {N_REPORTED_TESTS} comparisons are reported below and none is "
+        f"corrected for the others; read them together.")
     say()
 
     D = distances(vir, cel, SYN_CODONS)
     D.to_csv(TAB / "distances.tsv.gz", sep="\t", compression="gzip")
+    D_clr = clr_distances(vir, cel)
     matched = host_in_panel(vir, cel)
 
-    block_a(vir, cel, D, matched)
-    block_b(vir, cel, D)
+    A, typicality = block_a(vir, cel, D, matched)
+    block_b(vir, cel, D, D_clr)
     block_c(vir, cel, D)
-    block_d(vir, cel, D, matched)
+    block_d(vir, cel, matched, A)
     block_e(vir, cel, D)
     separability(cel)
+    gc_explains(vir, cel, D)
     STATS.write_text("\n".join(_log) + "\n")

@@ -1,7 +1,6 @@
 # Can a hyperparasite be recognised by its codon usage?
 
 **Anna Chesnokova** · Microbial Omics, project 3
-Repository: scripts, data snapshot, figures and slides in this directory.
 
 ## Question
 
@@ -9,133 +8,149 @@ Parasites coevolve with their hosts, so a virus replicating inside a parasite
 should carry the parasite's signature rather than that of the animal around it:
 it builds its proteins on the parasite's ribosomes, from the parasite's pool of
 tRNAs and nucleotides. If that signature is strong enough, a hyperparasite could
-be predicted from sequence alone, with no culture and no experiment. This work
-tests that rule quantitatively.
+be predicted from sequence alone. This work tests that rule quantitatively, and
+the answer is that the signature is real, much smaller than it first appears,
+and not usable.
 
-**H0.** A virus's codon usage says nothing about the cell it replicates in; a
-virus of a parasite is no closer to the parasite than to the animal around it.
-
-**H1.** The virus follows the cell it replicates in, and a hyperparasite can be
-told from a virus of the animal by composition alone.
+**H0.** A virus's codon usage says nothing about the cell it replicates in.
+**H1.** The virus follows that cell, and a hyperparasite can be told from a
+virus of the animal by composition alone.
 
 ## Why the question had to be reframed
 
-The project was proposed as mining samples with microsporidian infections for
-host, microsporidian and viral genes. That is not possible on public data, and
-the reason is itself a finding.
+The brief asked for mining samples with microsporidian infections. Querying NCBI
+nucleotide for each of the 53 microsporidian genera — searching the word
+"Microsporidia" is not enough, because a viral record carries the host's genus
+and not the name of the phylum — returns 174 viral records, of which **two** name
+a microsporidium as their host: *Antonospora locustae* virus 1 (NC_035189.1) and
+Parvovirus ordospora4990 (BK066764.1). Two, for a phylum of more than 1,700
+described species; the rest are viruses of the animals, from co-infection
+studies. The search is kept in `data/microsporidia_virus_search.tsv`.
 
-Querying NCBI nucleotide for each of the 53 microsporidian genera — searching
-the word "Microsporidia" is not enough, because a viral record carries the
-host's genus and not the name of the phylum — returns 172 viral records, of
-which exactly **two** name a microsporidium as their host:
+This is a negative result about the literature, not a proof: the search covers
+nucleotide records whose host field names one of 53 genera, so a virus described
+only in a paper, deposited without a `/host`, or found in a genus not on the
+list would be missed. What can be said is that a genus-wide nucleotide search
+finds two.
 
-| virus | accession | host | the animal its host lives in |
-|---|---|---|---|
-| *Antonospora locustae* virus 1 | NC_035189.1 | *Antonospora locustae* | locust |
-| Parvovirus ordospora4990 | BK066764.1 | *Ordospora colligata* | *Daphnia* |
-
-Two viruses for a phylum of more than 1,700 described species. The other 170
-records are viruses of the animals the microsporidia infect, reported from
-co-infection studies. The full search is kept in
-`data/microsporidia_virus_search.tsv`.
-
-Two viruses are too few to calibrate a rule on and enough to test one with. The
-rule is therefore calibrated where data exist — on the viruses of other
-unicellular eukaryotic parasites, which are well described — and then checked
-against both viruses of microsporidia that exist.
+Two viruses cannot calibrate a rule and can test one. The rule is therefore
+calibrated on the viruses of other unicellular eukaryotic parasites, which are
+well described, and then checked against both viruses of microsporidia.
 
 ## Data and method
 
-**556 viral genomes** from eight RefSeq families — Totiviridae,
+**556 viral genomes** from eight RefSeq families — Orthototiviridae,
 Pseudototiviridae, Narnaviridae, Mitoviridae, Partitiviridae, Botourmiaviridae,
-Leishbuviridae, Picobirnaviridae — chosen because each of them contains viruses
-of several kingdoms. The comparison between host types is therefore controlled
-for the phylogeny of the viruses themselves.
+Leishbuviridae, Picobirnaviridae — chosen because each
+contains viruses of several kingdoms, so comparing host types does not mean
+comparing viral lineages.
 
-**111 cellular genomes**: 47 microsporidia (every species with a genome assembly
-and enough annotated coding sequence), 12 parasitic protists, 12 fungi, 12
+**111 cellular genomes**: 47 microsporidia, 12 parasitic protists, 12 fungi, 12
 animals, 7 plants, 1 oomycete, 4 free-living protists, and 16 mitochondrial
-genomes. The mitochondria are included because mitoviruses replicate inside the
-organelle, and comparing them with nuclear genes asks the wrong question.
+genomes. Mitochondria are included because mitoviruses replicate inside the
+organelle.
 
-**Feature.** Each genome is reduced to 59 numbers: the share of every codon
-within its synonymous family. Written this way the vector describes how a genome
-spells its proteins, not which proteins it encodes.
+**Homology groups.** All 678 viral proteins were clustered with MMseqs2 into
+**152 homology groups**, which join the 556 genomes into **133 clusters**. These
+are the units of independence: two viruses sharing a protein family are not two
+observations about whether composition follows a host.
 
-**Labels.** Host classes are read from each record's own `/host` qualifier and
-resolved against NCBI Taxonomy. The only curated list is which protist genera
-are parasites of animals, because taxonomy records no lifestyle.
+**Feature.** Each genome is reduced to 59 numbers, the share of every codon
+within its synonymous family — how a genome spells its proteins, not which
+proteins it encodes. Distances are Euclidean, and every conclusion was also
+checked under a centred-log-ratio (Aitchison) geometry appropriate to
+proportions.
 
-All sequences are fetched through NCBI E-utilities. Permutation tests use 9,999
-shuffles and seed 42; *p* = (1 + #{null ≥ observed}) / (N + 1).
+**Baseline.** A percentile is not a property of a virus. A genome in the middle
+of the panel scores high against every virus, and this panel is 47 microsporidia
+out of 95 nuclear genomes, so the central genomes — the fungi and plants that
+are the true hosts — are flattered. The null is therefore the same host genomes
+dealt out to the wrong viruses, not a uniform distribution. About 25 comparisons
+are reported and none is corrected for the others.
 
 ## Results
 
-**1. The signal exists.** For the 148 viruses whose annotated host is in the
-panel, that host ranks at mean percentile **0.712** among 95 nuclear genomes,
-against 0.500 expected by chance (*p* = 0.0001).
+**1. The signal is real but small.** For 148 viruses whose annotated host is in
+the panel, the true host reaches mean percentile **0.712** against a
+panel-matched baseline of **0.671** (9,999 permutations, *p* = 0.005). Against a
+uniform 0.5 the gain would look like 0.21; against the right baseline it is
+**0.04**.
 
-**2. The signal is weak.** Regressing the virus's GC3 on its host's gives a
-slope of **0.227** (*r* = 0.21, *p* = 0.009): a virus moves only about a fifth
-of the way toward its host's composition. The true host is the single closest
-genome for only 1.4 % of them.
+**2. It does not survive the correct unit of analysis.** Those 148 viruses come
+from only **23 distinct host genomes** — *Fusarium graminearum* ×24,
+*Rhizoctonia solani* ×23, *Botrytis cinerea* ×19, *Sclerotinia sclerotiorum*
+×18 — and 61 homology clusters. Aggregated to one observation per host genome:
+**0.622 against 0.576, Wilcoxon *p* = 0.205.** The virus-level significance is
+largely a statement about which moulds have been sequenced often.
 
-**3. The project's question gets a negative answer.** Of 18 viruses of parasitic
-protists, only **8 are closer to their parasite** than to the animal the
-parasite lives in (binomial *p* = 0.76). The pattern is not random: the rule
-works where the parasite is AT-rich and the animal is not (*Trichomonas
-vaginalis* 4/5, *Cryptosporidium parvum* 2/2) and fails completely for the
-GC-rich trypanosomatids — *Leishmania* sits at GC3 0.69 while its own virus sits
-at 0.40–0.45, closer to the human it infects.
+**3. The host coupling is weak and imprecisely known.** Virus GC3 on host GC3
+gives slope **0.227 (95 % CI 0.056–0.397), *r*² = 0.045**. Per host genome the
+slope falls to 0.146 (*p* = 0.17). "A virus moves a fifth of the way toward its
+host" is a point estimate consistent with anything from a twentieth to two
+fifths.
 
-**4. Compartment matters more than organism.** Mitoviruses, which translate
-inside mitochondria, fall to chance against nuclear genomes (percentile 0.532,
-*n* = 43), while every cytoplasmic family stays between 0.63 and 0.88. Where a
-virus translates matters more than whose genome it was found in.
+**4. The project's question: no usable answer.** Of 18 viruses of parasitic
+protists, **8 are closer to their parasite** than to the animal (binomial
+*p* = 0.76) under Euclidean distance and **11 of 18** under Aitchison geometry.
+The count moves with the metric, so it is not a finding either way. The test
+rejects only at 13 of 18; its power against a rule holding 70 % of the time is
+0.53. This is an underpowered test, **not evidence for H0**. The 18 pairs also
+rest on 6 parasite genomes, and 7 of them use a congener's genome because the
+named host has none.
 
-**5. On the real hyperparasites: 0 of 2.** Parvovirus ordospora4990 sits closer
-to *Daphnia magna* (0.771) than to its own host *Ordospora colligata* (0.958);
+**5. Compartment matters more than organism.** Each viral family was compared
+with its own hosts' typicality. Mitoviruses, which translate inside
+mitochondria, reach **0.532 against a baseline of 0.687** — they fall *below*
+what their own hosts reach against random viruses — while every cytoplasmic
+family rises above its baseline (Botourmiaviridae 0.883 vs 0.697,
+Partitiviridae 0.830 vs 0.750, Orthototiviridae 0.799 vs 0.566). The direct
+nucleus-versus-mitochondrion test (12 of 20) carries no weight: those 20
+mitoviruses come from two host organisms.
+
+**6. On the two real hyperparasites.** Parvovirus ordospora4990 sits closer to
+*Daphnia magna* (0.771) than to its own host *Ordospora colligata* (0.958);
 *Antonospora locustae* virus 1 sits closer to the locust (0.835) than to the
-nearest member of its host's family (1.104). The nearest genome of all is
-*Botrytis cinerea* for the first and *Vitis vinifera* for the second — the
-method is not imprecise, it points elsewhere. Only the first pair is decisive,
-since *Antonospora locustae* has no annotated coding sequence and, with *n* = 2,
-the choice of stand-in decides the answer; the stand-in is chosen by taxonomy
-rather than by distance, because picking the closest of 47 microsporidia to race
-against a single animal would not be a test.
+nearest member of its host's family (1.104). With *n* = 2, one of which needs a
+stand-in whose choice changes the answer, this is an illustration, not a result.
 
-## Why it fails
+## Why it is so weak
 
-Three quarters of the distance between a virus and a genome is explained by the
-gap in GC3 alone (*r*² = 0.751 over 52,820 virus–genome pairs). The full codon
-vector reaches 0.712 against 0.632 for GC alone, so there is information beyond
-base composition, but not much of it. Meanwhile the compositional gap between a
-parasite and the animal it lives in is usually smaller than the virus's own
-deviation from both.
+Three quarters of the distance between a virus and a genome is the gap in GC3
+(*r*² = 0.751 across all virus–genome pairs; a description of the metric, not a
+statistic). Against its own baseline the full codon vector gains **+0.05** per
+host genome, GC alone +0.04 and GC3 alone +0.02 — so codon usage carries a
+little more than base composition, and all of it is small. Meanwhile the viral
+genomes are tiny: a median of one coding sequence and about 700 codons spread
+over 59 cells, so a large part of every distance is counting noise.
 
 ## Conclusion
 
-The idea is right in direction and wrong in magnitude. Coevolution does leave a
-compositional trace, strongly enough to be seen across 148 viruses, but it is
-far too weak to call a sequence a hyperparasite. Two things would have to change
-for the approach to work: use the replication compartment rather than the
-organism, and do not use composition alone — pair it with phylogenetic signal,
-or with coverage and assembly-graph evidence from the samples themselves.
+The idea is right in direction and wrong in magnitude. A compositional trace of
+the host exists, but it is of the order of hundredths of a percentile point, it
+is not separable from which hosts happen to have been sequenced most, and it
+cannot call a sequence a hyperparasite. The one robust pattern is about
+compartment rather than organism: a virus's composition tracks where it
+translates.
 
-For microsporidia the practical conclusion is that the search has to be done in
-raw sequencing data from infected hosts. Finished assemblies have already had
-their non-microsporidian contigs removed, which is also why the screen of
-unlabelled viruses returns only artefacts: 19 of the 80 host-less viruses land
-on a microsporidium, but their median GC3 is 0.31 against 0.52 for the rest, and
-12 of the 19 are mitoviruses — AT-rich sequences matched to the one group of
-nuclear genomes as AT-rich as a fungal mitochondrion.
+For microsporidia the practical conclusion is that the search must be done in
+raw sequencing data from infected hosts. Finished assemblies have had their
+foreign contigs removed, which is also why the screen of unlabelled viruses
+returns only artefacts: 19 of 80 host-less viruses land on a microsporidium, but
+their median GC3 is 0.31 against 0.52 for the rest and 12 of the 19 are
+mitoviruses — AT-rich sequences matched to the one group of nuclear genomes as
+AT-rich as a fungal mitochondrion.
 
 ## Limitations
 
-- Microsporidia span GC3 0.18 to 0.76, wider than any other group here, which
-  makes them a magnet for any AT-rich sequence.
-- 18 virus–parasite pairs, and 2 microsporidian viruses, are small samples.
-- Variant genetic codes are not modelled; such codons are dropped rather than
-  reassigned, which costs power in the compartment test.
-- Host labels come from free-text `/host` fields: 77 viruses have none, and 87
-  resolve to oomycetes rather than fungi.
+- 23 independent host genomes, 18 virus–parasite pairs and 2 microsporidian
+  viruses are small samples; most *p*-values here are reported to show how
+  little they constrain.
+- About 25 comparisons, no correction applied.
+- Viral codon vectors are estimated from very few codons; no uncertainty is
+  propagated into the distances.
+- Variant genetic codes are not modelled; such codons are dropped.
+- Host labels come from free-text `/host` fields; 37 of 556 viruses had the host
+  parsed from the virus's own name instead, and 77 have no host at all.
+- The panel is what NCBI annotates: 58 of 105 microsporidian assemblies were
+  dropped for having too little annotated coding sequence, which biases the
+  panel toward well-studied genera.

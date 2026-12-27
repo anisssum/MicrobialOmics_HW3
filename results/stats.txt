@@ -1,56 +1,58 @@
-556 viral genomes, 111 cellular genomes, 59 synonymous codons per vector
+556 viral genomes in 133 homology clusters, 111 cellular genomes, 59 synonymous codons per vector
 cellular panel: microsporidium 47, mitochondrion 16, fungus 12, animal 12, parasite 12, plant 7, free_protist 4, oomycete 1
 viral host classes: fungus 279, free_protist 87, unknown 77, plant 74, parasitic_protist 20, animal 14, microsporidium 2
+About 25 comparisons are reported below and none is corrected for the others; read them together.
 
-A. Where does the true host rank among all cellular genomes?
-   148 viruses whose annotated host is in the panel (88 matched to species, 60 to genus)
-   mean percentile of the true host 0.712 vs 0.500 expected by chance, p = 0.0001
-   the true host is the single closest genome for 0.014 of them (chance 0.011)
-   GC3 of the virus against GC3 of its host: r = 0.213, p = 0.00944, slope = 0.227 (a virus that fully followed its host would give slope 1)
-     Botourmiaviridae     n =  31  mean percentile 0.883
-     Mitoviridae          n =  43  mean percentile 0.532
-     Narnaviridae         n =   7  mean percentile 0.628
-     Orthototiviridae     n =   8  mean percentile 0.799
-     Partitiviridae       n =  34  mean percentile 0.830
-     Pseudototiviridae    n =  17  mean percentile 0.680
+A. Does composition point at the host, against the right baseline?
+   148 viruses whose annotated host is in the panel (88 matched to species, 60 to genus), but only 23 distinct host genomes and 61 homology clusters behind them
+   mean percentile of the true host 0.712
+   same genomes dealt to the wrong viruses: 0.671 +/- 0.016, p = 0.0053
+   (a uniform baseline would be 0.500; it is wrong here, because the panel is 47 microsporidia out of 95 nuclear genomes and the central genomes score high against any virus)
+   per host genome (n = 23): mean 0.622 vs its own typicality 0.576, Wilcoxon p = 0.205
+   the 148 viruses are not 148 observations: Fusarium graminearum x24, Rhizoctonia solani x23, Botrytis cinerea x19, Sclerotinia sclerotiorum x18, Penicillium chrysogenum x11
+   per homology cluster (n = 61): mean 0.652
+   GC3 of virus on GC3 of host, per virus: slope 0.227 (95% CI 0.056 to 0.397), r = 0.213, r2 = 0.045, p = 0.00944
+   the same per host genome (n = 23): slope 0.146, r = 0.296, p = 0.171
+     Botourmiaviridae     n =  31 viruses,  6 hosts  mean percentile 0.883  (typicality of those hosts 0.697)
+     Mitoviridae          n =  43 viruses,  7 hosts  mean percentile 0.532  (typicality of those hosts 0.687)
+     Narnaviridae         n =   7 viruses,  5 hosts  mean percentile 0.628  (typicality of those hosts 0.640)
+     Orthototiviridae     n =   8 viruses,  5 hosts  mean percentile 0.799  (typicality of those hosts 0.566)
+     Partitiviridae       n =  34 viruses,  7 hosts  mean percentile 0.830  (typicality of those hosts 0.750)
+     Pseudototiviridae    n =  17 viruses, 10 hosts  mean percentile 0.680  (typicality of those hosts 0.602)
 
 B. Viruses of parasitic protists: the parasite, or the animal around it?
    8 of 18 are closer to the parasite, binomial p = 0.7597
-   median log2(d_animal / d_parasite) = -0.127, Wilcoxon p = 0.8481
-     Cryptosporidium parvum     2/2 host GC3 0.24, virus GC3 0.35, animal GC3 0.61
-     Eimeria brunetti           0/1 host GC3 0.59, virus GC3 0.60, animal GC3 0.59
-     Eimeria stiedai            0/1 host GC3 0.59, virus GC3 0.67, animal GC3 0.59
-     Eimeria tenella            1/1 host GC3 0.59, virus GC3 0.70, animal GC3 0.59
-     Leishmania aethiopica      0/1 host GC3 0.69, virus GC3 0.42, animal GC3 0.57
-     Leishmania braziliensis    0/1 host GC3 0.69, virus GC3 0.45, animal GC3 0.57
-     Leishmania major           0/1 host GC3 0.69, virus GC3 0.40, animal GC3 0.57
-     Leptomonas moramango       0/2 host GC3 0.69, virus GC3 0.35, animal GC3 0.63
-     Leptomonas seymouri        0/2 host GC3 0.69, virus GC3 0.45, animal GC3 0.63
-     Phytomonas serpens         1/1 host GC3 0.56, virus GC3 0.53, animal GC3 0.63
-     Trichomonas vaginalis      4/5 host GC3 0.33, virus GC3 0.47, animal GC3 0.57
+   under an Aitchison geometry on the same data: 11 of 18. The answer moves with the metric, so it is not a finding either way.
+   the test rejects only at 13 of 18; its power against a rule that holds 70% of the time is 0.53, and against 60% it is 0.21. A real but imperfect rule would have been missed. This is an underpowered test, not evidence for H0.
+   the 18 pairs rest on 6 parasite genomes, 4 animal genomes and 10 homology clusters; 7 of 18 use a congener's genome because the named host has none
+     Cryptosporidium parvum     2/2 -> Cryptosporidium parvum; GC3 host 0.24, virus 0.35, animal 0.61
+     Eimeria brunetti           0/1 -> Eimeria tenella (substitute); GC3 host 0.59, virus 0.60, animal 0.59
+     Eimeria stiedai            0/1 -> Eimeria tenella (substitute); GC3 host 0.59, virus 0.67, animal 0.59
+     Eimeria tenella            1/1 -> Eimeria tenella; GC3 host 0.59, virus 0.70, animal 0.59
+     Leishmania aethiopica      0/1 -> Leishmania braziliensis (substitute); GC3 host 0.69, virus 0.42, animal 0.57
+     Leishmania braziliensis    0/1 -> Leishmania braziliensis; GC3 host 0.69, virus 0.45, animal 0.57
+     Leishmania major           0/1 -> Leishmania braziliensis (substitute); GC3 host 0.69, virus 0.40, animal 0.57
+     Leptomonas moramango       0/2 -> Leptomonas seymouri (substitute); GC3 host 0.69, virus 0.35, animal 0.63
+     Leptomonas seymouri        0/2 -> Leptomonas seymouri; GC3 host 0.69, virus 0.45, animal 0.63
+     Phytomonas serpens         1/1 -> Phytomonas sp. isolate EM1 (substitute); GC3 host 0.56, virus 0.53, animal 0.63
+     Trichomonas vaginalis      4/5 -> Trichomonas vaginalis; GC3 host 0.33, virus 0.47, animal 0.57
 
 C. Host nucleus or host mitochondrion?
-   Botourmiaviridae     0/11 closer to the mitochondrion, p = 1
-   Mitoviridae          12/20 closer to the mitochondrion, p = 0.252
-   Orthototiviridae     0/3 closer to the mitochondrion, p = 1
-   Partitiviridae       5/14 closer to the mitochondrion, p = 0.91
-   mitoviruses: median d_nucleus 1.125 vs d_mitochondrion 1.049, Wilcoxon p = 0.285
+   mitoviruses 12/20 closer to the mitochondrion, binomial p = 0.252
+   but those 20 mitoviruses come from only 2 host organisms (Rhizoctonia solani x12, Sclerotinia sclerotiorum x8) and 10 homology clusters. That is 2 independent contrasts, not 20: no test here can carry weight.
+   The evidence for the compartment is block A instead, where mitoviruses fall to the typicality of their hosts while cytoplasmic families rise above it.
 
 D. Is the distance anything more than base composition?
-   distance against |delta GC3| over 52,820 virus-genome pairs: r^2 = 0.751
-   GC3 only                 mean percentile of the true host 0.597
-   GC only                  mean percentile of the true host 0.632
-   synonymous codon usage   mean percentile of the true host 0.712
+   feature set            per virus   per host genome   baseline
+   GC only                    0.632             0.602      0.558
+   GC3 only                   0.597             0.545      0.523
+   synonymous codon usage     0.712             0.622      0.576
+   Every figure here sits against its own baseline, not against 0.5, and the per-host column is the one to read.
 
-E. The only two viruses of microsporidia in NCBI
-   Parvovirus ordospora4990
-     d(host microsporidium) 0.958 vs d(Daphnia magna) 0.771  ->  ANIMAL
-     nearest microsporidium of all 47: Mitosporidium_daphniae at 0.583
-   Antonospora locustae virus 1
-     d(host microsporidium) 1.104, stand-in Nosema_granulosis vs d(Locusta migratoria) 0.835  ->  ANIMAL
-     nearest microsporidium of all 47: Vavraia_culicis at 0.690
-   0 of 2 are closer to their microsporidian host
-   Only the first pair is decisive: both of its genomes are real. For the second, Antonospora locustae has no annotated coding sequence, and which stand-in is chosen decides the answer - its own family puts the virus with the locust, the single closest of all 47 microsporidia puts it with the microsporidia. With n = 2 the block carries no statistics.
+E. The two viruses of microsporidia in NCBI
+   Parvovirus ordospora4990: d(host) 0.958 vs d(Daphnia magna) 0.771  ->  ANIMAL
+   Antonospora locustae virus 1: d(host) 1.104, stand-in Nosema_granulosis vs d(Locusta migratoria) 0.835  ->  ANIMAL
+   With two observations, one of which needs a stand-in whose choice changes the answer, this is an illustration and not a result. It is reported because it is the only direct look that can be had today.
 
 How far apart are the candidate host groups (mean pairwise distance)
    microsporidium   vs animal           1.328
@@ -59,3 +61,17 @@ How far apart are the candidate host groups (mean pairwise distance)
    parasite         vs animal           1.263
    fungus           vs animal           0.947
    fungus           vs mitochondrion    1.703
+
+GC3 spread by group
+                  min    max    std  count
+role                                      
+animal          0.414  0.661  0.081     12
+free_protist    0.145  0.851  0.379      4
+fungus          0.226  0.715  0.133     12
+microsporidium  0.176  0.761  0.133     47
+mitochondrion   0.058  0.477  0.139     16
+oomycete        0.605  0.605    NaN      1
+parasite        0.146  0.731  0.208     12
+plant           0.303  0.605  0.097      7
+
+Distance against |delta GC3|: r2 = 0.751 over 52,820 virus-genome pairs. Every virus appears 95 times and every genome 556 times in that cloud, so the figure describes the metric and is not a statistic.
