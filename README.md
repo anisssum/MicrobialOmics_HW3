@@ -13,7 +13,7 @@ Against a baseline matched to the panel the true host gains 0.04 of a percentile
 point, and once the 148 viruses are collapsed to the 23 distinct host genomes
 behind them the gain is no longer significant. For the specific question — the
 parasite or the animal? — the test is underpowered and its answer moves with the
-choice of metric. `abstract.md` is the standalone write-up; this file is the
+choice of metric. `thesis.md` is the standalone write-up; this file is the
 guide to the repository.
 
 ---
