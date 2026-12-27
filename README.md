@@ -209,6 +209,11 @@ group of nuclear genomes that happens to be as AT-rich as a fungal mitochondrion
 The top hits are *Ophiostoma* mitoviruses sitting next to *Hepatospora eriocheir*
 and *Nosema bombycis*. No credible hyperparasite of a microsporidium was found.
 
+## Abstract
+
+`abstract.md` is the standalone write-up of the work: question, data,
+method, the five results with their numbers, and the limitations.
+
 ## Figures
 
 `results/figures/Fig1_composition_space.png` — GC3 of every genome group, how far
