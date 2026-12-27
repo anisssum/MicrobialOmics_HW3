@@ -10,10 +10,11 @@ than the animal's. This project tests that idea on the parasite–virus pairs th
 are already known, and then applies it to microsporidia.
 
 **Answer: the mark is real but far too weak to use.** Viral composition does
-follow the host, strongly enough to be seen across 147 viruses, but a virus is
+follow the host, strongly enough to be seen across 148 viruses, but a virus is
 dragged only about a fifth of the way toward its host. For the specific question
 the project set out to answer — parasite or animal? — the rule is no better than
-a coin toss: 8 of 18. The microsporidian screen returns nothing credible.
+a coin toss: 8 of 18 among viruses of parasitic protists, and 0 of 2 on the only
+two viruses of microsporidia that have ever been described.
 
 ---
 
@@ -23,21 +24,37 @@ The project was proposed as data mining for viral, microsporidian and host genes
 in samples with microsporidian infections. That turned out to be impossible as
 stated:
 
-**There are no known viruses of microsporidia.** A search of NCBI nucleotide for
-viral records linked to *Nosema* returns 57 sequences, and every one of them is a
-virus of the bee or the silkworm — Deformed wing virus, Black queen cell virus,
-Lake Sinai virus — reported from co-infection studies. Not one record names a
-microsporidium as its host. Viruses of other unicellular eukaryotic parasites, by
-contrast, are well described: *Trichomonas vaginalis* virus, *Giardia lamblia*
-virus, *Leishmania* RNA virus 1 and 2, *Cryptosporidium parvum* virus 1, and a
-growing set of narna-, mito- and leishbuviruses in trypanosomatids
+**Almost no virus of a microsporidium has been described.** Asking NCBI
+nucleotide about every one of the 53 microsporidian genera — searching the word
+"Microsporidia" alone is not enough, because a viral record carries the host's
+genus and not the name of the phylum — returns 172 viral records, of which
+exactly **two** name a microsporidium as their host:
+
+| virus | accession | host | its animal |
+|---|---|---|---|
+| *Antonospora locustae* virus 1 | NC_035189.1 | *Antonospora locustae* | locust |
+| Parvovirus ordospora4990 | BK066764.1 | *Ordospora colligata* | *Daphnia* |
+
+Two viruses for a phylum of more than 1,700 described species. The other 170
+records are viruses of the animals the microsporidia infect — Deformed wing
+virus, Black queen cell virus, Lake Sinai virus and the rest — reported from
+co-infection studies. The full search is in
+`data/microsporidia_virus_search.tsv`, so the claim can be checked rather than
+taken on trust.
+
+Viruses of other unicellular eukaryotic parasites, by contrast, are well
+described: *Trichomonas vaginalis* virus, *Giardia lamblia* virus, *Leishmania*
+RNA virus 1 and 2, *Cryptosporidium parvum* virus 1, and a growing set of narna-,
+mito- and leishbuviruses in trypanosomatids
 ([Gómez-Arreaza et al. 2017](https://doi.org/10.1016/j.actatropica.2016.11.028);
 [Zhao et al. 2023](https://doi.org/10.1128/mbio.02642-22);
-[Lafleur & Olivier 2022](https://doi.org/10.1371/journal.ppat.1010910) — all three
-are reviews).
+[Lafleur & Olivier 2022](https://doi.org/10.1371/journal.ppat.1010910)). Their
+sequences can be opened directly: NC_003824, NC_003555, NC_002063, NC_002064,
+NC_038843.
 
-So the rule is calibrated where the answer is known, and only then pointed at
-microsporidia.
+Two viruses are too few to calibrate a rule on, and enough to test one with. So
+the rule is calibrated where there is data — on the viruses of other parasites —
+and then checked against both viruses of microsporidia that exist.
 
 ## Hypotheses
 
@@ -52,8 +69,8 @@ animal by composition alone.
 
 | | |
 |---|---|
-| Viral genomes | **554** with coding sequences, from 8 RefSeq families |
-| Cellular genomes | **109** |
+| Viral genomes | **556** with coding sequences |
+| Cellular genomes | **111** |
 | Feature | 59 numbers: the share of each codon within its synonymous family |
 
 The eight viral families — Totiviridae, Pseudototiviridae, Narnaviridae,
@@ -64,7 +81,7 @@ viruses themselves: the same viral lineages appear in fungi, plants, animals and
 protists.
 
 The cellular panel: 47 microsporidia (every species with a genome assembly and
-enough annotated coding sequence), 12 parasitic protists, 12 fungi, 10 animals,
+enough annotated coding sequence), 12 parasitic protists, 12 fungi, 12 animals,
 7 plants, 1 oomycete, 4 free-living protists, and **16 mitochondrial genomes**.
 The mitochondria are there because mitoviruses replicate inside the organelle,
 not the cytosol, and comparing them with nuclear genes asks the wrong question.
@@ -80,14 +97,14 @@ parasites of animals, because taxonomy does not record a lifestyle.
 ## What the four blocks test
 
 **A — does composition point at the host at all?**
-For the 147 viruses whose annotated host is in the panel, rank that host among
-all 93 nuclear genomes by distance.
+For the 148 viruses whose annotated host is in the panel, rank that host among
+all 95 nuclear genomes by distance.
 
 | | |
 |---|---|
-| mean percentile of the true host | **0.715** vs 0.500 by chance, *p* = 0.0001 |
+| mean percentile of the true host | **0.712** vs 0.500 by chance, *p* = 0.0001 |
 | true host is the single closest genome | 0.014 (chance 0.011) |
-| GC3 of virus against GC3 of host | *r* = 0.21, *p* = 0.011, **slope 0.224** |
+| GC3 of virus against GC3 of host | *r* = 0.21, *p* = 0.009, **slope 0.227** |
 
 The signal exists and is highly significant, but a slope of 0.22 means a virus
 moves only a fifth of the way toward its host's composition. That is why the
@@ -97,12 +114,12 @@ By family:
 
 | family | n | mean percentile |
 |---|---|---|
-| Botourmiaviridae | 31 | 0.884 |
-| Partitiviridae | 34 | 0.836 |
-| Orthototiviridae | 8 | 0.802 |
-| Pseudototiviridae | 17 | 0.682 |
-| Narnaviridae | 7 | 0.630 |
-| **Mitoviridae** | **43** | **0.533** |
+| Botourmiaviridae | 31 | 0.883 |
+| Partitiviridae | 34 | 0.830 |
+| Orthototiviridae | 8 | 0.799 |
+| Pseudototiviridae | 17 | 0.680 |
+| Narnaviridae | 7 | 0.628 |
+| **Mitoviridae** | **43** | **0.532** |
 
 Mitoviruses sit at chance — and they are exactly the family that does not
 replicate in the cytosol.
@@ -143,15 +160,48 @@ so internal TGA codons are discarded here, which costs power.
 
 | feature | mean percentile of the true host |
 |---|---|
-| GC only | 0.637 |
-| GC3 only | 0.601 |
-| synonymous codon usage (59 numbers) | **0.715** |
+| GC only | 0.632 |
+| GC3 only | 0.597 |
+| synonymous codon usage (59 numbers) | **0.712** |
 
-Distance against |ΔGC3| over 51,522 virus–genome pairs gives *r*² = **0.753**.
+Distance against |ΔGC3| over 52,820 virus–genome pairs gives *r*² = **0.751**.
 Three quarters of the metric is base composition. Codon usage adds something,
 but not much.
 
-**Application to microsporidia — negative.**
+**E — the two viruses of microsporidia that do exist.**
+This is the sharpest available test, because here the hyperparasite is real.
+
+| virus | d to its microsporidium | d to the animal | closer to |
+|---|---|---|---|
+| Parvovirus ordospora4990 | 0.958 (*Ordospora colligata*) | 0.771 (*Daphnia magna*) | **the animal** |
+| *Antonospora locustae* virus 1 | 1.104 (stand-in) | 0.835 (*Locusta migratoria*) | **the animal** |
+
+**0 of 2**, but only the first row is decisive. *Antonospora locustae* has no
+annotated coding sequence in NCBI, so a relative has to stand in for it, and
+**which relative is chosen decides the answer**: its own family, Nosematidae,
+puts the virus with the locust (1.104 against 0.835), while the single closest of
+all 47 microsporidian genomes — *Vavraia culicis*, from another family entirely —
+puts it with the microsporidia (0.690). The second choice is the one that looks
+better and the one that is wrong: picking the best of 47 candidates to race
+against a single animal is not a test. The taxonomic stand-in is used.
+
+The first row needs no such choice: both genomes are real, and the virus sits
+closer to the water flea than to the microsporidium living inside it. The nearest
+genome of all is *Botrytis cinerea* for the parvovirus and *Vitis vinifera* for
+the *Antonospora* virus — the method is not merely imprecise, it is pointing
+somewhere else entirely.
+
+With n = 2 this block carries no statistics and is reported as what it is: the
+only direct check that can be made today.
+
+One detail cuts against the simplest explanation: by GC3 alone the parvovirus
+*is* nearest its own host (0.385 against 0.414 for *Ordospora* and 0.475 for
+*Daphnia*); it is the full codon vector that pushes it to the animal. Both viral
+genomes are also tiny, 2 and 5 coding sequences, 1,351 and 1,814 codons, so their
+composition is estimated from very little — which is itself part of why a
+composition rule cannot work on objects like these.
+
+**Application to the unlabelled viruses — negative.**
 Of the 80 viruses whose record names no host, 19 land on a microsporidium. They
 are not candidates: their median GC3 is 0.31 against 0.52 for the rest, and **12
 of the 19 are mitoviruses**, that is, the wrong compartment matched to the one
@@ -174,7 +224,7 @@ closest to, and why the microsporidian hits are artefacts.
 
 The instructor's idea is sound in direction and wrong in magnitude. Coevolution
 does leave a compositional trace: a virus's codon usage really does lean toward
-the cell it replicates in, significantly so across 147 viruses. But the lean is
+the cell it replicates in, significantly so across 148 viruses. But the lean is
 about 20 % of the way, while the gap between a parasite and the animal it lives
 in is usually smaller than the virus's own deviation from both. Composition alone
 therefore cannot be used to call a sequence a hyperparasite.
@@ -221,7 +271,7 @@ download, so a second run is quick.
 | `00_download.py` | fetches viral and cellular coding sequences and the mitochondrial panel |
 | `01_label_viruses.py` | reads `/host` from each record and resolves it against NCBI Taxonomy |
 | `02_composition.py` | turns each genome into its 59-number codon vector |
-| `03_tests.py` | blocks A–D, writes `results/stats.txt` |
+| `03_tests.py` | blocks A–E, writes `results/stats.txt` |
 | `04_screen_microsporidia.py` | the screen of host-less viruses |
 | `05_figures.py` | figures 1–3 |
 

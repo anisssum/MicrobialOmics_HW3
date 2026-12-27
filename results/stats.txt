@@ -1,18 +1,18 @@
-554 viral genomes, 109 cellular genomes, 59 synonymous codons per vector
-cellular panel: microsporidium 47, mitochondrion 16, fungus 12, parasite 12, animal 10, plant 7, free_protist 4, oomycete 1
-viral host classes: fungus 279, free_protist 87, unknown 77, plant 74, parasitic_protist 20, animal 14
+556 viral genomes, 111 cellular genomes, 59 synonymous codons per vector
+cellular panel: microsporidium 47, mitochondrion 16, fungus 12, animal 12, parasite 12, plant 7, free_protist 4, oomycete 1
+viral host classes: fungus 279, free_protist 87, unknown 77, plant 74, parasitic_protist 20, animal 14, microsporidium 2
 
 A. Where does the true host rank among all cellular genomes?
-   147 viruses whose annotated host is in the panel (87 matched to species, 60 to genus)
-   mean percentile of the true host 0.715 vs 0.500 expected by chance, p = 0.0001
+   148 viruses whose annotated host is in the panel (88 matched to species, 60 to genus)
+   mean percentile of the true host 0.712 vs 0.500 expected by chance, p = 0.0001
    the true host is the single closest genome for 0.014 of them (chance 0.011)
-   GC3 of the virus against GC3 of its host: r = 0.210, p = 0.0106, slope = 0.224 (a virus that fully followed its host would give slope 1)
-     Botourmiaviridae     n =  31  mean percentile 0.884
-     Mitoviridae          n =  43  mean percentile 0.533
-     Narnaviridae         n =   7  mean percentile 0.630
-     Orthototiviridae     n =   8  mean percentile 0.802
-     Partitiviridae       n =  34  mean percentile 0.836
-     Pseudototiviridae    n =  17  mean percentile 0.682
+   GC3 of the virus against GC3 of its host: r = 0.213, p = 0.00944, slope = 0.227 (a virus that fully followed its host would give slope 1)
+     Botourmiaviridae     n =  31  mean percentile 0.883
+     Mitoviridae          n =  43  mean percentile 0.532
+     Narnaviridae         n =   7  mean percentile 0.628
+     Orthototiviridae     n =   8  mean percentile 0.799
+     Partitiviridae       n =  34  mean percentile 0.830
+     Pseudototiviridae    n =  17  mean percentile 0.680
 
 B. Viruses of parasitic protists: the parasite, or the animal around it?
    8 of 18 are closer to the parasite, binomial p = 0.7597
@@ -37,15 +37,25 @@ C. Host nucleus or host mitochondrion?
    mitoviruses: median d_nucleus 1.125 vs d_mitochondrion 1.049, Wilcoxon p = 0.285
 
 D. Is the distance anything more than base composition?
-   distance against |delta GC3| over 51,522 virus-genome pairs: r^2 = 0.753
-   GC3 only                 mean percentile of the true host 0.601
-   GC only                  mean percentile of the true host 0.637
-   synonymous codon usage   mean percentile of the true host 0.715
+   distance against |delta GC3| over 52,820 virus-genome pairs: r^2 = 0.751
+   GC3 only                 mean percentile of the true host 0.597
+   GC only                  mean percentile of the true host 0.632
+   synonymous codon usage   mean percentile of the true host 0.712
+
+E. The only two viruses of microsporidia in NCBI
+   Parvovirus ordospora4990
+     d(host microsporidium) 0.958 vs d(Daphnia magna) 0.771  ->  ANIMAL
+     nearest microsporidium of all 47: Mitosporidium_daphniae at 0.583
+   Antonospora locustae virus 1
+     d(host microsporidium) 1.104, stand-in Nosema_granulosis vs d(Locusta migratoria) 0.835  ->  ANIMAL
+     nearest microsporidium of all 47: Vavraia_culicis at 0.690
+   0 of 2 are closer to their microsporidian host
+   Only the first pair is decisive: both of its genomes are real. For the second, Antonospora locustae has no annotated coding sequence, and which stand-in is chosen decides the answer - its own family puts the virus with the locust, the single closest of all 47 microsporidia puts it with the microsporidia. With n = 2 the block carries no statistics.
 
 How far apart are the candidate host groups (mean pairwise distance)
-   microsporidium   vs animal           1.351
+   microsporidium   vs animal           1.328
    microsporidium   vs fungus           1.349
    microsporidium   vs mitochondrion    1.497
-   parasite         vs animal           1.265
-   fungus           vs animal           0.944
+   parasite         vs animal           1.263
+   fungus           vs animal           0.947
    fungus           vs mitochondrion    1.703

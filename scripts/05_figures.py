@@ -275,24 +275,24 @@ if __name__ == "__main__":
 
     # Shows: The genomes and how far viruses follow them: GC3 by kind of genome,
     # virus GC3 against host GC3, and the rank of the true host. Microsporidia span
-    # GC3 0.18 to 0.76; viruses follow their host with slope 0.22; the true host sits
-    # at mean percentile 0.72 against 0.50 by chance.
+    # GC3 0.18 to 0.76; viruses follow their host with slope 0.23; the true host sits
+    # at mean percentile 0.71 against 0.50 by chance.
     # Methods: Fig1_composition_space.png
-    # 1. Coding sequences of 554 viral and 109 cellular genomes were fetched from NCBI.
+    # 1. Coding sequences of 556 viral and 111 cellular genomes were fetched from NCBI.
     # 2. Each genome became a 59-number vector: the share of every codon within its
     #    synonymous family, which removes the effect of which proteins are encoded.
     # 3. Panel a plots GC3, the GC content of third codon positions, for each genome,
     #    with a bar at the median of each group.
-    # 4. Panel b uses the 147 viruses whose annotated host is in the panel; the red
+    # 4. Panel b uses the 148 viruses whose annotated host is in the panel; the red
     #    line is an ordinary least-squares fit, the dashed line is equal composition.
-    # 5. Panel c ranks, for each of those viruses, its true host among the 93 nuclear
+    # 5. Panel c ranks, for each of those viruses, its true host among the 95 nuclear
     #    genomes; 1.0 means the true host is the closest genome of all.
     print(figure_one(vir, cel, A))
 
     # Shows: The hyperparasite test: distance to the parasite against distance to the
     # animal for 18 viruses of parasites, the host percentile by viral family, and
     # three feature sets. Only 8 of 18 are closer to the parasite (p = 0.76);
-    # mitoviruses sit at chance; codon usage reaches 0.72 against 0.64 for GC alone.
+    # mitoviruses sit at chance; codon usage reaches 0.71 against 0.63 for GC alone.
     # Methods: Fig2_hypothesis_test.png
     # 1. Panel a pairs every virus of a parasitic protist with that parasite's genome
     #    and with the genome of the animal the parasite lives in; a point right of
@@ -309,7 +309,7 @@ if __name__ == "__main__":
     # mostly mitoviruses, whose replication compartment is the mitochondrion.
     # Methods: Fig3_microsporidia_screen.png
     # 1. Every virus whose GenBank record names no host was matched to the closest of
-    #    the 109 cellular genomes by the same codon vector.
+    #    the 111 cellular genomes by the same codon vector.
     # 2. Panel a counts what kind of genome each one landed on.
     # 3. Panel b compares the GC3 of the viruses that landed on a microsporidium with
     #    the rest, against the GC3 range of the 47 microsporidian genomes.

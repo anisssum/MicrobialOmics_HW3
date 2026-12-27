@@ -242,6 +242,76 @@ def block_d(vir, cel, D, matched):
     return out
 
 
+# ------------------------------------------------------------------ block E
+# The two viruses in NCBI whose record names a microsporidium as its host, with
+# the animal that microsporidium lives in. Found by 00_download.py's genus-wide
+# search, which writes data/microsporidia_virus_search.tsv.
+MICROSPORIDIAN_VIRUSES = [
+    # accession, virus, its microsporidian host, the animal that host lives in,
+    # and, where the host itself has no annotated genome, members of the same
+    # family that can stand in for it. The stand-ins are chosen by taxonomy, not
+    # by distance: picking the closest of all 47 microsporidia would be choosing
+    # the best of 47 candidates to race against a single animal.
+    ("BK066764.1", "Parvovirus ordospora4990", "Ordospora colligata",
+     "Daphnia magna", []),
+    ("NC_035189.1", "Antonospora locustae virus 1", "Antonospora locustae",
+     "Locusta migratoria",
+     ["Nosema granulosis", "Nosema bombycis", "Vairimorpha necatrix",
+      "Vairimorpha bombi", "Vairimorpha ceranae"]),   # Nosematidae, as Antonospora is
+]
+
+
+def block_e(vir, cel, D):
+    """The same test, on the only two viruses of microsporidia that exist."""
+    panel = (cel[cel.role != "mitochondrion"].dropna(subset=["species"])
+             .drop_duplicates("species").set_index("species"))
+    rows = []
+    for acc, name, micro, animal, relatives in MICROSPORIDIAN_VIRUSES:
+        if acc not in D.index or animal not in panel.index:
+            say(f"   {name}: not enough data")
+            continue
+        d_animal = float(D.loc[acc, panel.loc[animal, "id"]])
+        micro_ids = cel.loc[cel.role == "microsporidium", "id"].values
+        d_any = float(D.loc[acc, micro_ids].min())
+        nearest_any = D.loc[acc, micro_ids].idxmin()
+        if micro in panel.index:
+            d_micro, stand_in = float(D.loc[acc, panel.loc[micro, "id"]]), ""
+        else:
+            present = [panel.loc[r, "id"] for r in relatives if r in panel.index]
+            if not present:
+                say(f"   {name}: no genome for {micro} and none of its family")
+                continue
+            d_micro = float(D.loc[acc, present].min())
+            stand_in = str(D.loc[acc, present].idxmin())
+        rows.append(dict(acc=acc, virus=name, microsporidium=micro, animal=animal,
+                         stand_in=stand_in, d_microsporidium=d_micro,
+                         d_animal=d_animal,
+                         closer_to_microsporidium=d_micro < d_animal,
+                         log_ratio=float(np.log2(d_animal / d_micro)),
+                         d_nearest_any_microsporidium=d_any,
+                         nearest_any_microsporidium=nearest_any))
+    E = pd.DataFrame(rows)
+    E.to_csv(TAB / "microsporidian_viruses.tsv", sep="\t", index=False)
+    say("\nE. The only two viruses of microsporidia in NCBI")
+    for r in rows:
+        note = (f", stand-in {r['stand_in']}" if r["stand_in"] else "")
+        say(f"   {r['virus']}")
+        say(f"     d(host microsporidium) {r['d_microsporidium']:.3f}{note} "
+            f"vs d({r['animal']}) {r['d_animal']:.3f}  ->  "
+            f"{'microsporidium' if r['closer_to_microsporidium'] else 'ANIMAL'}")
+        say(f"     nearest microsporidium of all 47: "
+            f"{r['nearest_any_microsporidium']} at {r['d_nearest_any_microsporidium']:.3f}")
+    if rows:
+        k = sum(r["closer_to_microsporidium"] for r in rows)
+        say(f"   {k} of {len(rows)} are closer to their microsporidian host")
+        say("   Only the first pair is decisive: both of its genomes are real. For the "
+            "second, Antonospora locustae has no annotated coding sequence, and which "
+            "stand-in is chosen decides the answer - its own family puts the virus "
+            "with the locust, the single closest of all 47 microsporidia puts it with "
+            "the microsporidia. With n = 2 the block carries no statistics.")
+    return E
+
+
 def separability(cel):
     def mean_dist(a, b):
         A = cel[cel.role == a][SYN_CODONS].to_numpy(float)
@@ -277,5 +347,6 @@ if __name__ == "__main__":
     block_b(vir, cel, D)
     block_c(vir, cel, D)
     block_d(vir, cel, D, matched)
+    block_e(vir, cel, D)
     separability(cel)
     STATS.write_text("\n".join(_log) + "\n")

@@ -24,6 +24,8 @@ Bombyx mori	animal		cached	480
 Caenorhabditis elegans	animal		cached	480
 Daphnia pulex	animal		cached	480
 Penaeus vannamei	animal		cached	481
+Daphnia magna	animal		cached	480
+Locusta migratoria	animal		cached	75
 Saccharomyces cerevisiae	fungus		cached	480
 Cryptococcus neoformans	fungus		cached	480
 Fusarium graminearum	fungus		cached	480
@@ -34,42 +36,42 @@ Acanthamoeba castellanii	free_protist		cached	500
 Chlorella variabilis	free_protist		cached	519
 Dictyostelium discoideum	free_protist		cached	485
 Tetrahymena thermophila	free_protist		cached	493
-Botrytis cinerea	fungus		txid40559[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
-Sclerotinia sclerotiorum	fungus		txid5180[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
+Botrytis cinerea	fungus		cached	480
+Sclerotinia sclerotiorum	fungus		cached	480
 Ophiostoma novo-ulmi	fungus		too_few:42373	0
-Rhizoctonia solani	fungus		txid456999[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
-Pyricularia oryzae	fungus		txid318829[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	481
+Rhizoctonia solani	fungus		cached	480
+Pyricularia oryzae	fungus		cached	481
 Cronartium ribicola	fungus		too_few:27354	0
 Rhizoctonia cerealis	fungus		too_few:76351	0
 Heterobasidion annosum	fungus		too_few:13563	0
-Penicillium chrysogenum	fungus		txid5076[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	483
-Alternaria alternata	fungus		txid5599[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	510
+Penicillium chrysogenum	fungus		cached	483
+Alternaria alternata	fungus		cached	510
 Plasmopara viticola	oomycete		too_few:143451	0
-Phytophthora infestans	oomycete		txid4787[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	515
+Phytophthora infestans	oomycete		cached	515
 Globisporangium nunn	oomycete		too_few:82942	0
-Arabidopsis thaliana	plant		txid3702[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	488
-Oryza sativa	plant		txid4530[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
-Vitis vinifera	plant		txid29760[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	481
-Beta vulgaris	plant		txid161934[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	481
-Solanum lycopersicum	plant		txid4081[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
-Carica papaya	plant		txid3649[Organism:exp] AND srcdb_refseq[prop] AND biomol_mrna[prop]	480
-Rubus occidentalis	plant		txid75079[Organism:exp] AND biomol_genomic[prop] AND 20000:100000000[SLEN]	256
-Sclerotinia sclerotiorum (mitochondrion)	mitochondrion		mitochondrion	45
-Rhizoctonia solani (mitochondrion)	mitochondrion		mitochondrion	128
-Pyricularia oryzae (mitochondrion)	mitochondrion		mitochondrion	17
-Fusarium graminearum (mitochondrion)	mitochondrion		mitochondrion	50
-Saccharomyces cerevisiae (mitochondrion)	mitochondrion		mitochondrion	8
-Cryptococcus neoformans (mitochondrion)	mitochondrion		mitochondrion	13
-Beta vulgaris (mitochondrion)	mitochondrion		mitochondrion	150
-Arabidopsis thaliana (mitochondrion)	mitochondrion		mitochondrion	33
-Vitis vinifera (mitochondrion)	mitochondrion		mitochondrion	74
-Oryza sativa (mitochondrion)	mitochondrion		mitochondrion	37
-Solanum lycopersicum (mitochondrion)	mitochondrion		mitochondrion	39
-Carica papaya (mitochondrion)	mitochondrion		mitochondrion	41
-Homo sapiens (mitochondrion)	mitochondrion		mitochondrion	13
-Drosophila melanogaster (mitochondrion)	mitochondrion		mitochondrion	13
-Plasmopara viticola (mitochondrion)	mitochondrion		mitochondrion	44
-Phytophthora infestans (mitochondrion)	mitochondrion		mitochondrion	40
+Arabidopsis thaliana	plant		cached	488
+Oryza sativa	plant		cached	480
+Vitis vinifera	plant		cached	481
+Beta vulgaris	plant		cached	481
+Solanum lycopersicum	plant		cached	480
+Carica papaya	plant		cached	480
+Rubus occidentalis	plant		cached	256
+Sclerotinia sclerotiorum (mitochondrion)	mitochondrion		cached	45
+Rhizoctonia solani (mitochondrion)	mitochondrion		cached	128
+Pyricularia oryzae (mitochondrion)	mitochondrion		cached	17
+Fusarium graminearum (mitochondrion)	mitochondrion		cached	50
+Saccharomyces cerevisiae (mitochondrion)	mitochondrion		cached	8
+Cryptococcus neoformans (mitochondrion)	mitochondrion		cached	13
+Beta vulgaris (mitochondrion)	mitochondrion		cached	150
+Arabidopsis thaliana (mitochondrion)	mitochondrion		cached	33
+Vitis vinifera (mitochondrion)	mitochondrion		cached	74
+Oryza sativa (mitochondrion)	mitochondrion		cached	37
+Solanum lycopersicum (mitochondrion)	mitochondrion		cached	39
+Carica papaya (mitochondrion)	mitochondrion		cached	41
+Homo sapiens (mitochondrion)	mitochondrion		cached	13
+Drosophila melanogaster (mitochondrion)	mitochondrion		cached	13
+Plasmopara viticola (mitochondrion)	mitochondrion		cached	44
+Phytophthora infestans (mitochondrion)	mitochondrion		cached	40
 Encephalitozoon sp. gmOTU3 Ox001895	microsporidium		too_few:3417535	0
 Amblyosporidae sp. gmOTU1 Ox002633	microsporidium		too_few:3417506	0
 Vairimorpha necatrix	microsporidium		cached	480

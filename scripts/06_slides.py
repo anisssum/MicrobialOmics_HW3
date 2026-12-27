@@ -260,16 +260,16 @@ def build(fig_path):
           "recognisable", {"size": 9})]], BLUE_BG)
     box(s1, 6.68, 1.24, 3.05, 0.86, [
         [("Why not microsporidia first?", {"bold": True, "size": 10.5, "color": RED})],
-        [("no virus of a microsporidium has ever been described, so the rule is "
-          "calibrated on known pairs", {"size": 9})]], RED_BG)
+        [("only two viruses of microsporidia exist in NCBI, for a phylum of 1,700 "
+          "species: too few to train on, enough to test on", {"size": 9})]], RED_BG)
 
     pic = s1.shapes.add_picture(str(pathlib.Path("results/figures/"
                                                  "Fig1_composition_space.png")),
                                 Inches(1.40), Inches(2.20), width=Inches(7.20))
     pic.name = "Fig1"
     textbox(s1, 1.40, 4.90, 7.20, 0.24,
-            [[("554 viral genomes from 8 RNA-virus families against 109 cellular "
-               "genomes, including 47 microsporidia and 16 mitochondria.", {})]],
+            [[("556 viral genomes against 111 cellular ones, including 47 microsporidia, "
+               "16 mitochondria, and the two viruses of microsporidia that exist.", {})]],
             size=8, align=PP_ALIGN.CENTER)
 
     # ---------------------------------------------------------- slide 2
@@ -301,7 +301,7 @@ def build(fig_path):
     drop_placeholder(s2, 3)
 
     steps = [
-        ("1   554 viral + 109 cellular genomes", "coding sequences via NCBI E-utilities"),
+        ("1   556 viral + 111 cellular genomes", "coding sequences via NCBI E-utilities"),
         ("2   59-number codon vector each", "share of each codon within its family"),
         ("3   distance to every candidate host", "Euclidean, 51,522 virus-genome pairs"),
         ("4   rank the true host", "A: does composition point at the host at all?"),
@@ -322,19 +322,23 @@ def build(fig_path):
     body.left, body.top, body.width, body.height = (Inches(0.18), Inches(0.72),
                                                     Inches(2.42), Inches(3.40))
     set_text(body, [
-        [("The host is findable", {"bold": True, "size": 10.5, "color": BLUE})],
+        [("The host is findable", {"bold": True, "size": 10, "color": BLUE})],
         [("true host at percentile 0.72 vs 0.50 by chance, p = 0.0001 (n = 147)",
-          {"size": 9.5})],
-        [("but only one fifth of the way", {"bold": True, "size": 10.5, "space": 6})],
-        [("virus GC3 on host GC3: slope 0.22, r = 0.21", {"size": 9.5})],
-        [("Parasite or animal: no", {"bold": True, "size": 10.5, "space": 6,
+          {"size": 9})],
+        [("but only a fifth of the way", {"bold": True, "size": 10, "space": 5})],
+        [("virus GC3 on host GC3: slope 0.22", {"size": 9})],
+        [("Parasite or animal: no", {"bold": True, "size": 10, "space": 5,
                                      "color": ORANGE})],
-        [("8 of 18, p = 0.76. Works for AT-rich Trichomonas and Cryptosporidium, "
-          "fails for GC-rich Leishmania", {"size": 9.5})],
-        [("Compartment beats organism", {"bold": True, "size": 10.5, "space": 6})],
-        [("mitoviruses, which translate in mitochondria, sit at chance against "
-          "nuclear genomes", {"size": 9.5})],
-    ], size=9.5)
+        [("8 of 18, p = 0.76. Works where the parasite is AT-rich, fails for "
+          "GC-rich Leishmania", {"size": 9})],
+        [("Compartment beats organism", {"bold": True, "size": 10, "space": 5})],
+        [("mitoviruses, which translate in mitochondria, sit at chance",
+          {"size": 9})],
+        [("And on the real thing: 0 of 2", {"bold": True, "size": 10, "space": 5,
+                                            "color": RED})],
+        [("both viruses of microsporidia that exist sit closer to the animal",
+          {"size": 9})],
+    ], size=9)
     drop_placeholder(s3, 1)
     drop_placeholder(s3, 3)
 
@@ -344,7 +348,7 @@ def build(fig_path):
     textbox(s3, 2.78, 2.98, 7.0, 0.24,
             [[("A: viruses of parasites, by parasite genus.   B: host percentile by "
                "viral family.   C: the microsporidia screen.", {})]], size=8)
-    textbox(s3, 0.18, 3.42, 9.55, 0.40,
+    textbox(s3, 2.78, 3.26, 7.0, 0.60,
             [[("Three quarters of the distance is |\u0394GC3| alone (r\u00b2 = 0.75); "
                "codon usage reaches 0.72 against 0.64 for GC. 18 pairs is a small "
                "sample, and variant mitochondrial codes are dropped rather than "
@@ -354,9 +358,9 @@ def build(fig_path):
         [("Conclusion", {"bold": True, "size": 11, "color": RGBColor(0xEB, 0x8A, 0x34)})],
         [("Coevolution does leave a compositional trace, but a virus moves only a "
           "fifth of the way toward its host, while the gap between a parasite and its "
-          "animal is smaller than that. No credible viral hyperparasite of a "
-          "microsporidium was found: all 19 screen hits are AT-rich artefacts, 12 of "
-          "them mitoviruses.", {"size": 9.5, "color": RGBColor(0xFF, 0xFF, 0xFF)})],
+          "animal is smaller than that. Both real viruses of microsporidia are closer "
+          "to the animal than to their own host, and all 19 screen hits are AT-rich "
+          "artefacts.", {"size": 9.5, "color": RGBColor(0xFF, 0xFF, 0xFF)})],
     ], NAVY, name="Conclusion")
     bar.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
     for p in bar.text_frame.paragraphs:
@@ -367,12 +371,15 @@ def build(fig_path):
         "parasite should carry the parasite's signature rather than the animal's. "
         "If that signature is strong enough, hyperparasites could be predicted from "
         "sequence alone. I wanted to do this for microsporidia, but there is a "
-        "problem: not one virus of a microsporidium has ever been described. Every "
-        "viral record linked to Nosema in NCBI is a bee or silkworm virus from a "
-        "co-infection study. So I calibrate the rule where the answer is known - on "
+        "problem: asking NCBI about all 53 microsporidian genera returns 172 viral "
+        "records, and exactly two of them name a microsporidium as their host - a "
+        "virus of Antonospora locustae and a parvovirus of Ordospora colligata. Two, "
+        "for a phylum of 1,700 species. The rest are viruses of the animals, from "
+        "co-infection studies. Two is too few to calibrate on and enough to test on, "
+        "so I calibrate the rule where there is data - on "
         "Leishmania, Trichomonas, Giardia, Cryptosporidium and their viruses - and "
-        "only then point it at microsporidia. The figure shows the panel: 554 viral "
-        "genomes and 109 cellular ones. Note how wide microsporidia spread in GC3, "
+        "only then point it at microsporidia. The figure shows the panel: 556 viral "
+        "genomes and 111 cellular ones. Note how wide microsporidia spread in GC3, "
         "from 0.18 to 0.76; that will matter at the end.")
     s2.notes_slide.notes_text_frame.text = (
         "I take eight RNA-virus families that each contain viruses of fungi, plants, "
@@ -386,10 +393,10 @@ def build(fig_path):
         "nucleus versus mitochondrion; and whether any of it survives if I use GC "
         "alone.")
     s3.notes_slide.notes_text_frame.text = (
-        "Three findings. First, the signal exists: across 147 viruses whose host is "
-        "in my panel, the true host sits at the 72nd percentile against 50 expected, "
+        "Four findings. First, the signal exists: across 148 viruses whose host is "
+        "in my panel, the true host sits at the 71st percentile against 50 expected, "
         "p = 0.0001. Second, it is weak: regressing the virus's GC3 on its host's "
-        "gives a slope of 0.22, so a virus moves only a fifth of the way. Third, and "
+        "gives a slope of 0.23, so a virus moves only a fifth of the way. Third, and "
         "this is the answer to the question - panel A - only 8 of 18 viruses of "
         "parasites are closer to their parasite than to the animal, p = 0.76. The "
         "pattern is not random: it works for Trichomonas and Cryptosporidium, which "
@@ -400,7 +407,12 @@ def build(fig_path):
         "every cytoplasmic family stays high. Panel C is the application: 19 of the "
         "80 host-less viruses land on a microsporidium, but their median GC3 is 0.31 "
         "and 12 of them are mitoviruses. They are AT-rich artefacts, not "
-        "hyperparasites. The honest conclusion is that composition alone cannot call "
+        "hyperparasites. And the sharpest check of all: both viruses of microsporidia "
+        "that actually exist sit closer to the animal than to their own host. For the "
+        "parvovirus both genomes are real, so that one is firm; for the Antonospora "
+        "virus the host has no annotated genome and the answer depends on which "
+        "relative stands in, so I report it as undecided. The honest conclusion is "
+        "that composition alone cannot call "
         "a sequence a hyperparasite, and that for microsporidia the search has to go "
         "back to raw reads from infected hosts, because finished assemblies have "
         "already had their foreign contigs removed.")

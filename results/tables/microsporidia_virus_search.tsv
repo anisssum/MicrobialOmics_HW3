@@ -1,0 +1,175 @@
+acc	organism	host	lab_host	length	mol_type	microsporidian_host
+NC_035189.1	Antonospora locustae virus 1	Antonospora locustae ATCC-30860 (Canning)		3387	genomic RNA	True
+BK010354.1	Tetrodontophora bielanensis associated virus 1	Tetrodontophora bielanensis		3475	genomic RNA	False
+BK010355.1	Campodea augens associated virus 1	Campodea augens		440	genomic RNA	False
+KX525322.1	Antonospora locustae virus 1	Antonospora locustae ATCC-30860 (Canning)		3387	genomic RNA	True
+JX997187.1	Acanthocystis turfacea Chlorella virus WI0606	Chlorella heliozoae		289373	genomic DNA	False
+JX997186.1	Acanthocystis turfacea Chlorella virus TN603.4.2	Chlorella heliozoae		320880	genomic DNA	False
+JX997185.1	Acanthocystis turfacea Chlorella virus OR0704.3	Chlorella heliozoae		311647	genomic DNA	False
+JX997184.1	Paramecium bursaria Chlorella virus OR0704.2.2	Micractinium conductrix		313584	genomic DNA	False
+JX997181.1	Paramecium bursaria Chlorella virus NW665.2	Micractinium conductrix		325996	genomic DNA	False
+JX997180.1	Acanthocystis turfacea Chlorella virus NTS-1	Chlorella heliozoae		323517	genomic DNA	False
+JX997178.1	Acanthocystis turfacea Chlorella virus NE-JV-3	Chlorella heliozoae		298622	genomic DNA	False
+JX997177.1	Acanthocystis turfacea Chlorella virus NE-JV-2	Chlorella heliozoae		319583	genomic DNA	False
+JX997175.1	Acanthocystis turfacea Chlorella virus MO0605SPH	Chlorella heliozoae		289449	genomic DNA	False
+JX997174.1	Acanthocystis turfacea Chlorella virus MN0810.1	Chlorella heliozoae		327406	genomic DNA	False
+JX997171.1	Paramecium bursaria Chlorella virus KS1B	Chlorella variabilis		287769	genomic DNA	False
+JX997169.1	Paramecium bursaria Chlorella virus IL3A	Chlorella variabilis		323497	genomic DNA	False
+JX997168.1	Acanthocystis turfacea Chlorella virus GM0701.1	Chlorella heliozoae		315239	genomic DNA	False
+JX997167.1	Paramecium bursaria Chlorella virus Fr5L	Micractinium conductrix		303810	genomic DNA	False
+JX997166.1	Paramecium bursaria Chlorella virus CZ-2	Micractinium conductrix		305715	genomic DNA	False
+JX997164.1	Paramecium bursaria Chlorella virus CVR-1	Micractinium conductrix		330002	genomic DNA	False
+JX997163.1	Paramecium bursaria Chlorella virus CVM-1	Micractinium conductrix		327107	genomic DNA	False
+JX997161.1	Paramecium bursaria Chlorella virus CVG-1	Micractinium conductrix		318742	genomic DNA	False
+JX997160.1	Paramecium bursaria Chlorella virus CVB-1	Micractinium conductrix		319457	genomic DNA	False
+JX997159.1	Paramecium bursaria Chlorella virus CVA-1	Micractinium conductrix		326592	genomic DNA	False
+JX997158.1	Acanthocystis turfacea Chlorella virus Canal-1	Chlorella heliozoae		293004	genomic DNA	False
+JX997157.1	Paramecium bursaria Chlorella virus Can18-4	Micractinium conductrix		329890	genomic DNA	False
+JX997156.1	Acanthocystis turfacea Chlorella virus Can0610SP	Chlorella heliozoae		306752	genomic DNA	False
+JX997155.1	Acanthocystis turfacea Chlorella virus Br0604L	Chlorella heliozoae		295545	genomic DNA	False
+JX997154.1	Paramecium bursaria Chlorella virus AP110A	Micractinium conductrix		327349	genomic DNA	False
+NC_013288.1	Ostreococcus tauri virus 1			191761	genomic DNA	False
+NC_011335.1	Diadromus pulchellus ascovirus 4a			119343	genomic DNA	False
+NC_007346.1	Emiliania huxleyi virus 86	Emiliania huxleyi		407339	genomic DNA	False
+NC_044937.1	Paramecium bursaria Chlorella virus CVA-1	Micractinium conductrix		326592	genomic DNA	False
+NC_008187.1	Invertebrate iridescent virus 3	Ochlerotatus taeniorhynchus		191100	genomic DNA	False
+DQ643392.1	Invertebrate iridescent virus 3	Ochlerotatus taeniorhynchus		191100	genomic DNA	False
+FN386611.1	Ostreococcus tauri virus 1			191761	genomic DNA	False
+CU469068.1	Diadromus pulchellus ascovirus 4a			119343	genomic DNA	False
+AJ890364.1	Emiliania huxleyi virus 86	Emiliania huxleyi		407339	genomic DNA	False
+PX445150.1	Penaeus vannamei decapod hepanhamaparvovirus	Penaeus vannamei		270	genomic DNA	False
+PX445149.1	Penaeus vannamei decapod hepanhamaparvovirus	Penaeus vannamei		270	genomic DNA	False
+PX445148.1	Penaeus vannamei decapod hepanhamaparvovirus	Penaeus vannamei		282	genomic DNA	False
+PX445147.1	Penaeus vannamei decapod hepanhamaparvovirus	Penaeus vannamei		285	genomic DNA	False
+PX445146.1	Penaeus vannamei decapod hepanhamaparvovirus	Penaeus vannamei		255	genomic DNA	False
+JX997176.1	Paramecium bursaria Chlorella virus NE-JV-1	Micractinium conductrix		326559	genomic DNA	False
+PQ222688.1	Hepanhamaparvovirus sp.	Penaeus vannamei		225	genomic DNA	False
+OL753005.1	Hepanhamaparvovirus sp.	Penaeus vannamei		2424	genomic DNA	False
+OK072878.1	Hepanhamaparvovirus sp.	Penaeus vannamei		291	genomic DNA	False
+OK072877.1	Hepanhamaparvovirus sp.	Penaeus vannamei		291	genomic DNA	False
+OK165619.1	Hepanhamaparvovirus sp.	Penaeus vannamei		285	genomic DNA	False
+MH553567.1	Whispovirus xiabaidian	Penaeus vannamei		308	genomic DNA	False
+KY523103.1	Taura syndrome virus	Litopenaeus vannamei		955	genomic RNA	False
+PZ585227.1	Pseudomonas phage PA14_MA18	Pseudomonas aeruginosa	Pseudomonas aeruginosa PA14	57719	genomic DNA	False
+PQ541116.1	Salmonella phage C21	"Salmonella enterica subsp. enterica serovar anatum
+                     A1"		86875	genomic DNA	False
+MN013785.1	Sida chlorotic leaf virus	Sida sp.		2580	genomic DNA	False
+MN013784.1	Begomovirus sp. 'sidaflavusfolii'	Sida sp.		2635	genomic DNA	False
+PQ500558.1	Influenza A virus	South American Sea Lion, Otaria flavescens		152	viral cRNA	False
+OQ992560.1	Pseudomonas phage SAM2	Pseudomonas aeruginosa		66107	genomic DNA	False
+OQ992555.1	Pseudomonas phage Sealy	Pseudomonas aeruginosa		65864	genomic DNA	False
+NC_005340.1	Salmonella phage PSP3	Salmonella		30636	genomic DNA	False
+NC_004775.2	Salmonella phage epsilon15	Salmonella enterica		39672	genomic DNA	False
+NC_013059.1	Salmonella phage g341c	Salmonella enterica subsp. enterica serovar Anatum		40975	genomic DNA	False
+OQ031658.1	Salmonella phage P22virB-3	"Salmonella enterica subsp. enterica serovar
+                     Typhimurium str. LT2"		41724	genomic DNA	False
+NC_060103.1	Cucumber chlorotic leaf virus	Cucumis sativus		2599	genomic DNA	False
+NC_055582.1	Cucumber chlorotic leaf virus	Cucumis sativus		2627	genomic DNA	False
+MT083930.1	Rhynchosia golden mosaic Sinaloa virus	Cucumis sativus		2530	genomic DNA	False
+MT083929.1	Tomato golden mottle virus	Cucumis sativus		2557	genomic DNA	False
+MT083928.1	Tomato golden mottle virus	Cucumis sativus		2614	genomic DNA	False
+MN968401.1	Lyssavirus rabies	Desmodus rotundus (vampire bat)		1575	viral cRNA	False
+MN968400.1	Lyssavirus rabies	Desmodus rotundus (vampire bat)		1575	viral cRNA	False
+MN968399.1	Lyssavirus rabies	Desmodus rotundus (vampire bat)		1575	viral cRNA	False
+MN968388.1	Lyssavirus rabies	Desmodus rotundus (vampire bat)		1575	viral cRNA	False
+MN968387.1	Lyssavirus rabies	Desmodus rotundus (vampire bat)		1353	viral cRNA	False
+MN968376.1	Lyssavirus rabies	Desmodus rotundus (vampire bat)		1353	viral cRNA	False
+MN968375.1	Lyssavirus rabies	Desmodus rotundus (vampire bat)		1353	viral cRNA	False
+MN968374.1	Lyssavirus rabies	Desmodus rotundus (vampire bat)		1353	viral cRNA	False
+MN013411.1	Pepper golden mosaic virus	Cucumis sativus		2597	genomic DNA	False
+MN013410.1	Pepper golden mosaic virus	Cucumis sativus		2617	genomic DNA	False
+MN013409.1	Pepper huasteco yellow vein virus	Cucumis sativus		2582	genomic DNA	False
+MN013408.1	Pepper huasteco yellow vein virus	Cucumis sativus		2170	genomic DNA	False
+MN013787.1	Cucumber chlorotic leaf virus	Cucumis sativus		2599	genomic DNA	False
+MN013786.1	Cucumber chlorotic leaf virus	Cucumis sativus		2627	genomic DNA	False
+KY703868.1	Cyprinid herpesvirus 3	goldfish		411	genomic DNA	False
+KY703867.1	Cyprinid herpesvirus 3	goldfish		412	genomic DNA	False
+KY703866.1	Cyprinid herpesvirus 3	goldfish		411	genomic DNA	False
+KY703865.1	Cyprinid herpesvirus 3	goldfish		410	genomic DNA	False
+KY703864.1	Cyprinid herpesvirus 3	goldfish		411	genomic DNA	False
+KY703863.1	Cyprinid herpesvirus 3	goldfish		411	genomic DNA	False
+KY703862.1	Cyprinid herpesvirus 3	goldfish		410	genomic DNA	False
+KY703861.1	Cyprinid herpesvirus 3	goldfish		410	genomic DNA	False
+KY703860.1	Cyprinid herpesvirus 3	goldfish		411	genomic DNA	False
+KY703859.1	Cyprinid herpesvirus 3	goldfish		411	genomic DNA	False
+KY703858.1	Cyprinid herpesvirus 3	goldfish		412	genomic DNA	False
+KY703857.1	Cyprinid herpesvirus 3	goldfish		411	genomic DNA	False
+MH507723.1	West Nile virus	Black-headed Grosbeak		10302	genomic RNA	False
+LQ773355.1	Encephalomyocarditis virus			619	unassigned DNA	False
+KY292304.1	Hepatovirus A	Homo sapiens		460	genomic RNA	False
+AY150271.2	Salmonella phage epsilon15	Salmonella enterica		39672	genomic DNA	False
+JF937892.1	Human immunodeficiency virus 1	Homo sapiens		576	genomic RNA	False
+HQ396172.1	Potato virus X	potato		539	genomic RNA	False
+HQ335248.1	Potato virus Y	potato		454	genomic RNA	False
+KM243131.1	Foot-and-mouth disease virus O	pig		639	genomic RNA	False
+KM243127.1	Foot-and-mouth disease virus O	pig		639	genomic RNA	False
+JB051118.1	Encephalomyocarditis virus			619	unassigned DNA	False
+FJ000341.1	Salmonella phage g341c	Salmonella enterica subsp. enterica serovar Anatum		40975	genomic DNA	False
+DM374061.1	Encephalomyocarditis virus			619	unassigned DNA	False
+GN372705.1	Encephalomyocarditis virus			619	unassigned DNA	False
+M61830.1	Salmonella phage PSP3			496	genomic DNA	False
+DD359487.1	Encephalomyocarditis virus			619	unassigned DNA	False
+DD359485.1	Human adenovirus 2			492	unassigned DNA	False
+CS260260.1	Encephalomyocarditis virus			619	unassigned DNA	False
+CS260258.1	Human adenovirus 2			492	unassigned DNA	False
+CS258297.1	Encephalomyocarditis virus			619	unassigned DNA	False
+CS258295.1	Human adenovirus 2			492	unassigned DNA	False
+X97915.1	synthetic construct		Mus musculus	1434	other DNA	False
+AB716707.1	Chronic bee paralysis virus	Apis mellifera		335	genomic RNA	False
+AB716706.1	Chronic bee paralysis virus	Apis mellifera		335	genomic RNA	False
+AB716705.1	Chronic bee paralysis virus	Apis mellifera		335	genomic RNA	False
+AB716704.1	Chronic bee paralysis virus	Apis mellifera		335	genomic RNA	False
+AB716703.1	Chronic bee paralysis virus	Apis cerana cerana		335	genomic RNA	False
+AB716702.1	Chronic bee paralysis virus	Apis mellifera		335	genomic RNA	False
+NC_074993.1	Sinaivirus sinaiense	Apis mellifera voucher T17E01		5910	genomic RNA	False
+NC_074992.1	Sinaivirus apis	Apis mellifera voucher T17E02		5904	genomic RNA	False
+LC764795.1	Deformed wing virus	Apis mellifera (honey bee)		1000	genomic RNA	False
+LC713313.1	Deformed wing virus	honey bees		987	genomic RNA	False
+LC713312.1	Black queen cell virus	honey bees		615	genomic RNA	False
+LC713311.1	Black queen cell virus	honey bees		615	genomic RNA	False
+LC713310.1	Deformed wing virus	honey bees		347	genomic RNA	False
+LC713309.1	Apis mellifera filamentous virus	honey bees		389	genomic DNA	False
+LT855556.1	Varroa destructor Macula-like virus	Apis mellifera		400	genomic RNA	False
+LT844588.1	Black queen cell virus	Apis mellifera		650	genomic RNA	False
+LT844586.1	Apis mellifera filamentous virus	Apis mellifera		499	genomic DNA	False
+LT855555.1	Apis mellifera filamentous virus	Apis mellifera		321	genomic DNA	False
+MG649502.1	Black queen cell virus	Apis mellifera		486	genomic RNA	False
+MG649501.1	Acute bee paralysis virus	Apis mellifera		435	genomic RNA	False
+MG649500.1	Acute bee paralysis virus	Apis mellifera		435	genomic RNA	False
+MG649499.1	Sacbrood virus	Apis mellifera		417	genomic RNA	False
+MG649498.1	Sacbrood virus	Apis mellifera		417	genomic RNA	False
+MG649497.1	Sacbrood virus	Apis mellifera		417	genomic RNA	False
+MG649496.1	Sacbrood virus	Apis mellifera		417	genomic RNA	False
+MG649495.1	Sacbrood virus	Apis mellifera		417	genomic RNA	False
+MG599464.1	Deformed wing virus	Apis mellifera		367	genomic RNA	False
+MG599463.1	Deformed wing virus	Apis mellifera		367	genomic RNA	False
+MG599462.1	Deformed wing virus	Apis mellifera		367	genomic RNA	False
+MG599461.1	Deformed wing virus	Apis mellifera		367	genomic RNA	False
+MG599460.1	Deformed wing virus	Apis mellifera		367	genomic RNA	False
+MG599459.1	Deformed wing virus	Apis mellifera		367	genomic RNA	False
+MG599458.1	Deformed wing virus	Apis mellifera		367	genomic RNA	False
+JF423198.1	Big Sioux River virus	Apis mellifera voucher T17		996	genomic RNA	False
+JF423197.1	Big Sioux River virus	Apis mellifera voucher T17		1031	genomic RNA	False
+JF423196.1	Big Sioux River virus	Apis mellifera voucher T17		848	genomic RNA	False
+JF423195.1	Big Sioux River virus	Apis mellifera voucher T17		1473	genomic RNA	False
+HQ871932.1	Aphid lethal paralysis virus	Apis mellifera voucher		4175	genomic RNA	False
+HQ871931.2	Sinaivirus apis	Apis mellifera voucher T17E02		5904	genomic RNA	False
+HQ888865.2	Sinaivirus sinaiense	Apis mellifera voucher T17E01		5910	genomic RNA	False
+KJ809621.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809620.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809619.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809618.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809617.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809616.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809615.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809614.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809613.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809612.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809611.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809610.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809609.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809608.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809607.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809606.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+KJ809605.1	Deformed wing virus	Apis mellifera		390	genomic RNA	False
+BK066764.1	Parvovirus ordospora4990	Ordospora colligata		4849	genomic DNA	True

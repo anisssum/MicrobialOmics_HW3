@@ -38,6 +38,11 @@ MIN_CDS = 150                 # below this an organism is dropped
 VIRAL_TAXA = ["Totiviridae", "Pseudototiviridae", "Narnaviridae", "Mitoviridae",
               "Partitiviridae", "Botourmiaviridae", "Leishbuviridae", "Picobirnaviridae"]
 
+# Every virus in NCBI whose record names a microsporidium as its host. The list
+# is not assumed: search_microsporidian_viruses() below queries all microsporidian
+# genera and writes what it finds, and these are the accessions it returns.
+MICROSPORIDIAN_VIRUSES = ["NC_035189.1", "BK066764.1"]
+
 # --- cellular panel: organism -> (role, the animal it lives in or on)
 CELLULAR = {
     # unicellular eukaryotic parasites of animals
@@ -67,6 +72,9 @@ CELLULAR = {
     "Caenorhabditis elegans":      ("animal", None),
     "Daphnia pulex":               ("animal", None),
     "Penaeus vannamei":            ("animal", None),
+    # the animals the two microsporidia with a known virus live in
+    "Daphnia magna":               ("animal", None),
+    "Locusta migratoria":          ("animal", None),
     # fungi: the closest free-living relatives of microsporidia, and mycovirus hosts
     "Saccharomyces cerevisiae":    ("fungus", None),
     "Cryptococcus neoformans":     ("fungus", None),
@@ -182,6 +190,11 @@ def download_viruses():
     if not gb_path.exists():
         gb_path.write_text(efetch("nuccore", ids, "gb", chunk=40))
     gb = gb_path.read_text()
+    # the viruses of microsporidia sit in none of those families, so add them here
+    missing = [a for a in MICROSPORIDIAN_VIRUSES if a not in gb]
+    if missing:
+        gb += "\n" + efetch("nuccore", missing, "gb", chunk=10)
+        gb_path.write_text(gb)
 
     accs = re.findall(r"VERSION\s+(\S+)", gb)
     todo = [a for a in accs if not (VCDS / f"{a}.fna").exists()]
@@ -281,6 +294,57 @@ def download_microsporidia():
     return species
 
 
+def search_microsporidian_viruses():
+    """Ask NCBI, genus by genus, whether any virus names a microsporidium as host.
+
+    Searching the word "Microsporidia" alone is not enough: a viral record almost
+    never carries the name of the phylum, but it does carry the host's genus.
+    """
+    species = [line.split("\t")[0] for line in
+               (RAW / "microsporidia.tsv").read_text().splitlines()[1:]]
+    genera = sorted({s.split()[0] for s in species if s and s[0].isupper()} | {
+        "Nosema", "Vairimorpha", "Encephalitozoon", "Enterocytozoon", "Anncaliia",
+        "Trachipleistophora", "Vittaforma", "Pleistophora", "Thelohania", "Amblyospora",
+        "Edhazardia", "Nematocida", "Ordospora", "Hamiltosporidium", "Glugea", "Loma",
+        "Spraguea", "Tubulinosema", "Paranosema", "Antonospora", "Brachiola",
+        "Microsporidium", "Metchnikovella", "Amphiamblys", "Mitosporidium",
+        "Chytridiopsis", "Heterosporis", "Kabatana", "Dictyocoela"})
+    pattern = re.compile("|".join(rf"\b{g}\b" for g in genera), re.I)
+
+    rows, seen = [], set()
+    for genus in genera:
+        ids = [i for i in esearch("nuccore", f'Viruses[Organism] AND {genus}[All Fields]',
+                                  300)["idlist"] if i not in seen]
+        seen.update(ids)
+        for i in range(0, len(ids), 50):
+            gb = efetch("nuccore", ids[i:i + 50], "gb", chunk=50)
+            for rec in gb.split("\n//\n"):
+                if "LOCUS" not in rec:
+                    continue
+                acc = re.search(r"VERSION\s+(\S+)", rec)
+                org = re.search(r"\s{2}ORGANISM\s+(.+)", rec)
+                host = re.findall(r'/host="([^"]+)"', rec)
+                lab = re.findall(r'/lab_host="([^"]+)"', rec)
+                rows.append((acc.group(1) if acc else "",
+                             org.group(1).strip() if org else "",
+                             host[0] if host else "", lab[0] if lab else ""))
+    out = RAW.parent / "microsporidia_virus_search.tsv"
+    hits = []
+    with open(out, "w") as fh:
+        fh.write("accession\torganism\thost\tlab_host\tmicrosporidian_host\n")
+        for acc, org, host, lab in sorted(set(rows)):
+            is_micro = bool(pattern.search(host) or pattern.search(lab)
+                            or pattern.search(org))
+            fh.write(f"{acc}\t{org}\t{host}\t{lab}\t{is_micro}\n")
+            if is_micro:
+                hits.append((acc, org, host))
+    print(f"  {len(genera)} genera, {len(set(r[0] for r in rows))} viral records, "
+          f"{len(hits)} name a microsporidium", file=sys.stderr)
+    for acc, org, host in hits:
+        print(f"    {acc}  {org}  (host {host})", file=sys.stderr)
+    return hits
+
+
 def download_mitochondria(names):
     """Mitochondrial coding sequences, the right comparison for a mitovirus."""
     index = []
@@ -325,6 +389,9 @@ if __name__ == "__main__":
 
     print("microsporidia", file=sys.stderr)
     species = download_microsporidia()
+
+    print("viruses that name a microsporidium as their host", file=sys.stderr)
+    search_microsporidian_viruses()
     panel = {sp: ("microsporidium", "") for sp, _, _ in species}
     index += download_cellular(panel)
 
